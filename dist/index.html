@@ -20,11 +20,13 @@
       <span>ASTERIA <small>PROPERTY</small></span>
     </a>
     <nav class="desktop-nav" aria-label="Điều hướng chính">
-      <a href="#properties">Mua</a><a href="#properties">Thuê</a><a href="#projects">Dự án</a><a href="#insight">Góc nhìn</a>
+      <a class="has-sub" href="#properties">Mua</a><a class="has-sub" href="#properties">Thuê</a><a class="has-sub" href="#projects">Dự án</a><a class="has-sub" href="#contact">Chuyên viên</a><a class="has-sub" href="#insight">Tin tức</a><a class="has-sub" href="#top">Về Asteria</a>
     </nav>
     <div class="header-actions">
       <button class="text-button saved-trigger" type="button" aria-label="Xem bất động sản đã lưu">Đã lưu <span class="saved-count">0</span></button>
-      <a class="header-cta" href="#contact">Đăng tin</a>
+      <a class="login-link" href="#contact">Đăng nhập</a>
+      <a class="header-cta" href="#contact">Ký gửi nhà đất</a>
+      <button class="language-button" type="button" aria-label="Ngôn ngữ hiện tại: tiếng Việt">VI</button>
       <button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
     </div>
     <nav class="mobile-nav" aria-label="Điều hướng di động">
@@ -37,48 +39,52 @@
       <img class="hero-image" src="assets/hero-villa.png" alt="Biệt thự ven sông hiện đại nhìn về đường chân trời thành phố lúc chạng vạng">
       <div class="hero-shade"></div>
       <div class="hero-copy">
-        <h1 id="hero-title">Tìm một nơi<br><em>đáng thuộc về.</em></h1>
-        <p>Khám phá nhà ở được tuyển chọn, dự án đáng chú ý và công cụ tài chính giúp quyết định của bạn rõ ràng hơn.</p>
+        <p class="hero-trust"><span></span>Danh sách tuyển chọn · Thông tin minh bạch</p>
+        <h1 id="hero-title">Lựa chọn một nơi<br><em>đúng với bạn.</em></h1>
       </div>
       <form class="search-shell" id="property-search">
         <div class="search-tabs" role="tablist" aria-label="Nhu cầu tìm kiếm">
-          <button type="button" role="tab" aria-selected="true" data-mode="Mua">Mua</button>
-          <button type="button" role="tab" aria-selected="false" data-mode="Thuê">Thuê</button>
+          <button type="button" role="tab" aria-selected="true" data-mode="Mua">Mua nhà</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="Thuê">Thuê nhà</button>
           <button type="button" role="tab" aria-selected="false" data-mode="Dự án">Dự án</button>
         </div>
         <div class="search-row">
-          <label class="location-field"><span>Khu vực hoặc dự án</span><input id="location" type="search" placeholder="Thảo Điền, Quận 1, The Metropole…" autocomplete="off"></label>
-          <label><span>Loại hình</span><select id="type"><option>Tất cả loại hình</option><option>Căn hộ</option><option>Biệt thự</option><option>Nhà phố</option></select></label>
-          <label><span>Khoảng giá</span><select id="price"><option>Mọi mức giá</option><option>Dưới 5 tỷ</option><option>5–15 tỷ</option><option>Trên 15 tỷ</option></select></label>
+          <label class="location-field"><svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><span>Khu vực hoặc dự án</span><input id="location" type="search" placeholder="Nhập khu vực, dự án hoặc tên đường…" autocomplete="off"></label>
           <button class="search-button" type="submit" aria-label="Tìm bất động sản"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg><span>Tìm kiếm</span></button>
         </div>
         <button class="filter-toggle" type="button" aria-expanded="false">Bộ lọc nâng cao <span>＋</span></button>
         <div class="advanced-filters" aria-hidden="true">
+          <label><span>Loại hình</span><select id="type"><option>Tất cả loại hình</option><option>Căn hộ</option><option>Biệt thự</option><option>Nhà phố</option></select></label>
+          <label><span>Khoảng giá</span><select id="price"><option>Mọi mức giá</option><option>Dưới 5 tỷ</option><option>5–15 tỷ</option><option>Trên 15 tỷ</option></select></label>
           <label><span>Phòng ngủ</span><select><option>Bất kỳ</option><option>1+</option><option>2+</option><option>3+</option></select></label>
           <label><span>Diện tích</span><select><option>Bất kỳ</option><option>Từ 60 m²</option><option>Từ 100 m²</option><option>Từ 200 m²</option></select></label>
           <label><span>Trạng thái</span><select><option>Tất cả</option><option>Sẵn sàng ở</option><option>Đang xây dựng</option></select></label>
+        </div>
+        <div class="search-foot">
+          <p>Danh sách minh hoạ được cập nhật theo khu vực</p>
+          <div class="suggestions" aria-label="Khu vực gợi ý"><span>Gợi ý:</span><button type="button" data-location="Thảo Điền">Thảo Điền</button><button type="button" data-location="Thủ Thiêm">Thủ Thiêm</button><button type="button" data-location="Phú Mỹ Hưng">Phú Mỹ Hưng</button><button type="button" data-location="Quận 1">Quận 1</button></div>
         </div>
         <p class="search-status" role="status" aria-live="polite"></p>
       </form>
       <a class="scroll-cue" href="#properties"><span>Khám phá lựa chọn</span><i aria-hidden="true"></i></a>
     </section>
 
-    <section class="journey-strip" aria-label="Bắt đầu theo nhu cầu">
+    <section class="journey-strip trust-strip" aria-label="Giá trị dịch vụ">
       <a href="#property-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9H3Z"></path><path d="M9 20v-6h6v6"></path></svg>
-        <span><strong>Tìm nhà để mua</strong><small>Khám phá lựa chọn phù hợp ngân sách</small></span>
+        <span><strong>Danh sách tuyển chọn</strong><small>Thông tin rõ ràng, dễ so sánh</small></span>
       </a>
       <a href="#property-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="11" r="4"></circle><path d="m12 11 9 0M18 11v3M15 11v2"></path></svg>
-        <span><strong>Tìm nơi để thuê</strong><small>So sánh vị trí và nhịp sống</small></span>
+        <span><strong>Dữ liệu theo khu vực</strong><small>Hiểu vị trí trước khi chọn nhà</small></span>
       </a>
       <a href="#finance-title">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M7 7h10M8 11h2M14 11h2M8 15h2M14 15h2"></path></svg>
-        <span><strong>Tính khoản vay</strong><small>Ước tính trước khi đặt lịch xem</small></span>
+        <span><strong>Công cụ tài chính</strong><small>Ước tính trước khi liên hệ</small></span>
       </a>
       <a href="#contact">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12"></path><path d="M9 20v-6h6v6M17 9h0"></path></svg>
-        <span><strong>Đăng bán bất động sản</strong><small>Bắt đầu với một đánh giá sơ bộ</small></span>
+        <span><strong>Tư vấn theo nhu cầu</strong><small>Bắt đầu từ ưu tiên của bạn</small></span>
       </a>
     </section>
 
@@ -145,6 +151,7 @@
     </section>
   </main>
 
+  <a class="feedback-tab" href="#contact">Nhận tư vấn</a>
   <footer><div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>ASTERIA</strong><p>Prototype bất động sản · Toàn bộ listing và số liệu trên trang là nội dung minh hoạ.</p></div><div><strong>Khám phá</strong><a href="#properties">Nhà bán</a><a href="#projects">Dự án</a><a href="#insight">Góc nhìn</a></div><div><strong>Dành cho chủ nhà</strong><a href="#contact">Đăng tin</a><a href="#contact">Định giá sơ bộ</a><a href="#contact">Gặp cố vấn</a></div><div><strong>Liên hệ</strong><a href="mailto:hello@example.com">hello@example.com</a><a href="tel:+84000000000">(+84) 000 000 000</a></div><small>© 2026 Asteria Property Demo. Không phải website giao dịch thật.</small></footer>
 </body>
 </html>

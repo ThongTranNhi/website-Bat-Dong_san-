@@ -22,6 +22,11 @@ tabs.forEach(tab=>tab.addEventListener('click',()=>{
   locationInput.placeholder=placeholders[tab.dataset.mode];
 }));
 
+$$('.suggestions button').forEach(button=>button.addEventListener('click',()=>{
+  locationInput.value=button.dataset.location||'';
+  locationInput.focus();
+}));
+
 const filterToggle=$('.filter-toggle');
 const filters=$('.advanced-filters');
 filterToggle?.addEventListener('click',()=>{
