@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khám phá 53 bất động sản cao cấp xác thực tại Quận 1, TP. Hồ Chí Minh — Asteria Property.">
+  <meta name="theme-color" content="#111820">
+  <title>Bất động sản Quận 1 (53 căn xác thực) — Asteria Property</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="district.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="district-page" data-district="quan-1">
+  <!-- Asteria Signature Header -->
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Asteria Property — trang chủ">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">ASTERIA <small>PROPERTY</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Điều hướng chính">
+      <a href="index.html#properties">Nhà đất bán</a>
+      <a href="index.html#properties">Nhà đất cho thuê</a>
+      <a href="index.html#projects">Dự án</a>
+      <a href="index.html#insight">Tin tức</a>
+      <a href="index.html#insight">Wiki BĐS</a>
+      <div class="nav-item-dropdown">
+        <a href="index.html#insight">Phân tích đánh giá</a>
+        <div class="dropdown-menu">
+          <a href="index.html#insight">Biểu đồ giá</a>
+          <a href="index.html#insight">Video đánh giá</a>
+          <a href="index.html#insight">Báo cáo thị trường</a>
+          <a href="index.html#insight">Góc nhìn chuyên gia</a>
+          <a href="index.html#insight">Interactive Story</a>
+        </div>
+      </div>
+      <a href="index.html#contact">Danh bạ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="saved-trigger-icon saved-trigger" type="button" aria-label="Xem bất động sản đã lưu" title="Đã lưu">
+        <svg class="heart-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span class="saved-count">0</span>
+      </button>
+      <a class="action-text-link" href="index.html#contact">Đăng nhập</a>
+      <a class="action-text-link" href="index.html#contact">Đăng ký</a>
+      <a class="header-cta-btn" href="index.html#contact">Đăng tin</a>
+      <button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <nav class="mobile-nav" aria-label="Điều hướng di động">
+      <a href="index.html#properties">Nhà đất bán</a>
+      <a href="index.html#properties">Nhà đất cho thuê</a>
+      <a href="index.html#projects">Dự án</a>
+      <a href="index.html#insight">Tin tức</a>
+      <a href="index.html#insight">Wiki BĐS</a>
+      <a href="index.html#insight">Phân tích đánh giá</a>
+      <a href="index.html#contact">Danh bạ</a>
+      <div class="mobile-nav-divider"></div>
+      <a href="index.html#contact">Đăng nhập</a>
+      <a href="index.html#contact">Đăng ký</a>
+      <a href="index.html#contact" class="mobile-cta-btn">Đăng tin</a>
+    </nav>
+  </header>
+
+  <!-- Filter & Sub-toolbar -->
+  <section class="district-toolbar">
+    <div class="toolbar-top">
+      <div class="district-breadcrumb">
+        <a href="index.html">Trang chủ</a>
+        <span>›</span>
+        <a href="index.html#neighborhood-title">Khu vực trọng điểm</a>
+        <span>›</span>
+        <strong>Quận 1</strong>
+      </div>
+      <div class="district-quick-switch">
+        <span>Chọn nhanh:</span>
+        <a href="thao-dien.html">Thảo Điền (124)</a>
+        <a href="thu-thiem.html">Thủ Thiêm (86)</a>
+        <a href="phu-my-hung.html">Phú Mỹ Hưng (97)</a>
+        <a href="quan-1.html" class="active">Quận 1 (53)</a>
+      </div>
+    </div>
+    <div class="toolbar-controls">
+      <div class="filter-group">
+        <select class="filter-select" id="filter-type" aria-label="Lọc loại hình">
+          <option value="">Tất cả loại hình</option>
+          <option value="Căn hộ">Căn hộ</option>
+          <option value="Biệt thự">Biệt thự</option>
+          <option value="Penthouse">Penthouse</option>
+        </select>
+        <select class="filter-select" id="filter-price" aria-label="Lọc mức giá">
+          <option value="">Mọi mức giá</option>
+          <option value="under-5">Dưới 5 tỷ</option>
+          <option value="5-15">5 – 15 tỷ</option>
+          <option value="15-30">15 – 30 tỷ</option>
+          <option value="above-30">Trên 30 tỷ</option>
+        </select>
+        <select class="filter-select" id="filter-beds" aria-label="Lọc phòng ngủ">
+          <option value="">Phòng ngủ</option>
+          <option value="1">1+ PN</option>
+          <option value="2">2+ PN</option>
+          <option value="3">3+ PN</option>
+          <option value="4">4+ PN</option>
+        </select>
+        <select class="filter-select" id="filter-area" aria-label="Lọc diện tích">
+          <option value="">Diện tích</option>
+          <option value="under-70">Dưới 70 m²</option>
+          <option value="70-120">70 – 120 m²</option>
+          <option value="above-120">Trên 120 m²</option>
+        </select>
+        <button class="reset-filter-btn" id="reset-filters" type="button">Đặt lại</button>
+      </div>
+      <div class="toolbar-stats">
+        <span class="results-badge">Có <span id="results-count">53</span> BĐS xác thực</span>
+        <select class="sort-select" id="sort-select" aria-label="Sắp xếp">
+          <option value="featured">Sắp xếp: Nổi bật</option>
+          <option value="price-asc">Giá: Thấp đến cao</option>
+          <option value="price-desc">Giá: Cao đến thấp</option>
+          <option value="area-desc">Diện tích: Lớn nhất</option>
+        </select>
+        <button class="map-toggle-btn" id="map-toggle-btn" type="button">🗺️ Xem bản đồ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split-View: Catalog Left + Map Right -->
+  <main class="split-view-container">
+    <div class="catalog-pane">
+      <div class="catalog-header">
+        <h1>Bất động sản tại Quận 1</h1>
+        <p>Trái tim tài chính, di sản và sự phồn hoa của Sài Gòn — Nơi hội tụ những căn hộ hàng hiệu, penthouse độc bản và bất động sản sưu tầm vô giá.</p>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid"></div>
+
+      <div class="pagination-wrapper">
+        <div class="pagination-info" id="pagination-info">
+          Hiển thị 1 – 24 trong số 53 bất động sản xác thực
+        </div>
+        <div class="pagination-controls" id="pagination-controls"></div>
+      </div>
+    </div>
+
+    <div class="map-pane">
+      <div id="district-map" aria-label="Bản đồ vị trí bất động sản Quận 1"></div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="district-data.js"></script>
+  <script src="district.js"></script>
+</body>
+</html>

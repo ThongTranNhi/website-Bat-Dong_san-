@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="100%" height="100%">
+  <defs>
+    <pattern id="grid-ph" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow-ph" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="650" fill="#ffffff"/>
+  <rect width="1000" height="650" fill="url(#grid-ph)"/>
+
+  <!-- Compass -->
+  <g transform="translate(930, 60)">
+    <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polygon points="0,-18 5,0 0,-4" fill="#8e1d24"/>
+    <polygon points="0,-18 -5,0 0,-4" fill="#b91c1c"/>
+    <polygon points="0,18 5,0 0,4" fill="#64748b"/>
+    <polygon points="0,18 -5,0 0,4" fill="#94a3b8"/>
+    <text x="0" y="-22" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" fill="#8e1d24" text-anchor="middle">B</text>
+    <text x="0" y="32" font-family="system-ui, sans-serif" font-size="9" font-weight="bold" fill="#64748b" text-anchor="middle">PANORAMA</text>
+  </g>
+
+  <!-- Title Block -->
+  <g transform="translate(680, 520)" filter="url(#shadow-ph)">
+    <rect width="280" height="105" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="280" height="26" rx="6" fill="#0f172a"/>
+    <rect y="20" width="280" height="6" fill="#0f172a"/>
+    <text x="140" y="17" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">PENTHOUSE &amp; SKY VILLA COLLECTION</text>
+    <text x="14" y="44" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f172a">MẶT BẰNG PENTHOUSE 4PN THÔNG TẦNG</text>
+    <text x="14" y="60" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Diện tích: <tspan font-weight="700" fill="#0f172a">285.0 m²</tspan> | Trần cao: <tspan font-weight="700" fill="#0f172a">6.5 m</tspan></text>
+    <text x="14" y="75" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Đặc quyền: <tspan font-weight="700" fill="#0f172a">Hồ bơi chân mây &amp; Thang máy riêng</tspan></text>
+    <text x="14" y="90" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Tỉ lệ: <tspan font-weight="700" fill="#8e1d24">1:100</tspan> · Tầm nhìn 360° sông &amp; Landmark 81</text>
+    <line x1="14" y1="98" x2="266" y2="98" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="14" y="112" font-family="system-ui, sans-serif" font-size="8.5" fill="#94a3b8">Bản vẽ kiến trúc kỹ thuật Asteria Private Reserve</text>
+  </g>
+
+  <!-- Private Sky Pool & Terrace (Top) -->
+  <rect x="70" y="70" width="600" height="90" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+  <rect x="80" y="80" width="250" height="70" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="205" y="122" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">HỒ BƠI VÔ CỰC CHÂN MÂY (SKY POOL 10m x 3.5m)</text>
+  <text x="490" y="122" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">SÂN VƯỜN THƯỢNG UYỂN &amp; LOUNGE 360°</text>
+
+  <!-- Penthouse Layout Boundary -->
+  <rect x="70" y="170" width="600" height="410" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+
+  <!-- Grand Living Void (Trần cao 6.5m) -->
+  <rect x="80" y="180" width="340" height="240" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="250" y="295" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">GRAND LIVING VOID (THÔNG TẦNG 6.5M)</text>
+  <text x="250" y="315" font-family="system-ui, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">55 m² · Kính Low-E hộp cách âm 3 lớp tràn viền</text>
+
+  <!-- Island Kitchen & Bar -->
+  <rect x="80" y="430" width="340" height="140" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="250" y="495" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">SHOW KITCHEN &amp; ĐẢO BẾP MARBLE CALACATTA</text>
+  <text x="250" y="515" font-family="system-ui, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">28 m² · Quầy bar cocktail sang trọng</text>
+
+  <!-- Private Lift Foyer -->
+  <rect x="430" y="180" width="110" height="110" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+  <text x="485" y="235" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">SẢNH THANG</text>
+  <text x="485" y="250" font-family="system-ui, sans-serif" font-size="9" fill="#475569" text-anchor="middle">MÁY RIÊNG</text>
+
+  <!-- Master Presidential Suite -->
+  <rect x="550" y="180" width="110" height="240" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="605" y="285" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">MASTER</text>
+  <text x="605" y="300" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">SUITE</text>
+  <text x="605" y="318" font-family="system-ui, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">42 m²</text>
+
+  <!-- Junior Suites 2 & 3 -->
+  <rect x="430" y="300" width="110" height="140" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="485" y="375" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">PHÒNG NGỦ 2</text>
+  <text x="485" y="390" font-family="system-ui, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">20 m²</text>
+
+  <!-- Junior Suite 4 & Wellness -->
+  <rect x="430" y="450" width="230" height="120" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="545" y="510" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">PHÒNG NGỦ 3 &amp; SPA WELLNESS TẠI GIA</text>
+  <text x="545" y="528" font-family="system-ui, sans-serif" font-size="9.5" fill="#64748b" text-anchor="middle">Phòng xông hơi đá muối Himalaya &amp; Jacuzzi</text>
+</svg>
