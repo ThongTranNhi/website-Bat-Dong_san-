@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh mục bất động sản — Asteria Property</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=67">
+  <style>
+    /* ======================================================================
+       STANDARDIZED SPLIT-SCREEN + BENTO 3:1 GALLERY + ASTERIA 60-30-10
+       ====================================================================== */
+    :root {
+      --header-height: 58px;
+      --accent-gold: #c5a880;
+      --accent-gold-dark: #b39264;
+      --accent-dark: #0d1927;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --bg-surface: #ffffff;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-surface) !important;
+      color: var(--text-main) !important;
+    }
+
+    /* 1. Khóa chiều cao màn hình để chỉ cột trái cuộn */
+    .map-search-layout {
+      display: flex;
+      height: calc(100vh - var(--header-height));
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .srp-panel {
+      width: 45%;
+      min-width: 400px;
+      max-width: 640px;
+      height: 100%;
+      overflow-y: auto;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      transition: width 0.3s ease;
+    }
+
+    .map-search-layout.map-closed .srp-panel {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-right: none;
+    }
+
+    .map-search-layout.map-closed .map-panel {
+      display: none;
+    }
+
+    .map-panel {
+      flex: 1;
+      min-width: 340px;
+      height: 100%;
+      position: relative;
+      background: #e5e7eb;
+    }
+
+    /* 2. Thanh tìm kiếm & Bộ lọc sticky ở đỉnh cột trái */
+    .srp-search-box {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .srp-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .srp-search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0 12px;
+      height: 38px;
+      background: #f8fafc;
+    }
+
+    .srp-search-input-wrap:focus-within {
+      border-color: var(--accent-gold);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.18);
+    }
+
+    .srp-search-input-wrap input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .srp-btn-search {
+      background: #e03c31;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 18px;
+      height: 38px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .srp-btn-search:hover {
+      background: #c72c22;
+    }
+
+    .srp-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .srp-filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .srp-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      position: static;
+    }
+
+    .srp-filter-badge {
+      background: var(--accent-dark);
+      color: var(--accent-gold);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    .srp-verified-toggle input {
+      display: none;
+    }
+
+    .srp-toggle-track {
+      width: 26px;
+      height: 15px;
+      border-radius: 99px;
+      background: #cbd5e1;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .srp-toggle-track::after {
+      content: "";
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s ease;
+    }
+
+    .srp-verified-toggle.active {
+      border-color: var(--accent-gold);
+      background: rgba(197, 168, 128, 0.14);
+    }
+
+    .srp-verified-toggle.active .srp-toggle-track {
+      background: var(--accent-gold);
+    }
+
+    .srp-verified-toggle.active .srp-toggle-track::after {
+      transform: translateX(11px);
+    }
+
+    /* 3. Header danh mục & Toolbar sắp xếp */
+    .srp-header {
+      padding: 14px 18px 10px;
+      flex-shrink: 0;
+    }
+
+    .srp-breadcrumb {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .srp-breadcrumb a {
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    .srp-breadcrumb a:hover {
+      color: var(--accent-gold-dark);
+      text-decoration: underline;
+    }
+
+    .srp-title {
+      font-family: var(--sans);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main) !important;
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+
+    .srp-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .srp-count {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .srp-sort {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-select {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12.5px;
+      background: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .bds-open-map-btn {
+      display: none;
+      background: var(--accent-dark);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      border-radius: 6px;
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-search-layout.map-closed .bds-open-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Sub-category pills */
+    .bds-sub-strip {
+      display: flex;
+      gap: 6px;
+      padding: 2px 18px 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    .bds-sub-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bds-sub-pill {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .bds-sub-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-main);
+    }
+
+    .bds-sub-pill.active {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* 4. Danh sách & Thẻ Bất Động Sản */
+    .srp-list {
+      padding: 0 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .srp-card {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .srp-card:hover {
+      border-color: var(--accent-gold);
+      box-shadow: 0 8px 24px rgba(13, 25, 39, 0.08);
+    }
+
+    .card-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Bento Grid 4 ảnh chuẩn tỷ lệ 3:1 (562x284 + 283x141 + 2x140x140) */
+    .card-gallery {
+      position: relative;
+      display: grid;
+      grid-template-columns: 4fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      width: 100%;
+      aspect-ratio: 3 / 1;
+      min-height: 175px;
+      max-height: 215px;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .srp-card:hover .gallery-item img {
+      transform: scale(1.03);
+    }
+
+    .gallery-item--main    { grid-column: 1 / 2; grid-row: 1 / 3; }
+    .gallery-item--sub-top { grid-column: 2 / 4; grid-row: 1 / 2; }
+    .gallery-item--sub-bl  { grid-column: 2 / 3; grid-row: 2 / 3; }
+    .gallery-item--sub-br  { grid-column: 3 / 4; grid-row: 2 / 3; }
+
+    /* Hỗ trợ trường hợp chỉ có 3 ảnh */
+    .card-gallery--3-photos .gallery-item--sub-bl {
+      grid-column: 2 / 4;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      padding: 4px 10px 4px 12px;
+      border-radius: 0 4px 4px 0;
+      border-left: 3px solid var(--accent-gold);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--accent-gold);
+      background: var(--accent-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .card-photo-count {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(13, 25, 39, 0.72);
+      z-index: 2;
+    }
+
+    /* Nội dung thẻ */
+    .srp-card-body {
+      padding: 12px 15px 10px;
+    }
+
+    .srp-card-title {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+      font-size: 14.5px !important;
+      font-weight: 700 !important;
+      line-height: 1.4 !important;
+      color: var(--text-main) !important;
+      margin: 0 0 6px !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+    }
+
+    .srp-card:hover .srp-card-title {
+      color: var(--accent-gold-dark) !important;
+    }
+
+    .verified-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: rgba(197, 168, 128, 0.25);
+      border: 1px solid rgba(197, 168, 128, 0.55);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+
+    .spec-price {
+      font-size: 15px !important;
+      font-weight: 800 !important;
+      color: #e03c31 !important;
+    }
+
+    .spec-area {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .spec-ppm,
+    .spec-meta,
+    .spec-location {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .spec-dot {
+      color: #cbd5e1;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-light);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Footer liên hệ */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .agent-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .agent-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-dark);
+      color: var(--accent-gold);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .agent-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .agent-time {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-phone {
+      background: var(--accent-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-phone:hover {
+      background: var(--accent-gold);
+      color: var(--accent-dark);
+    }
+
+    .btn-save {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-save:hover,
+    .btn-save.saved {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-dark);
+      background: rgba(197, 168, 128, 0.14);
+    }
+
+    /* RIGHT COLUMN: GOOGLE MAPS */
+    #google-map-container {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .map-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 400;
+      background: var(--accent-dark);
+      color: #ffffff;
+      border: 1px solid rgba(197, 168, 128, 0.5);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .map-close-btn:hover {
+      background: var(--accent-gold);
+      color: var(--accent-dark);
+    }
+
+    .map-custom-controls {
+      position: absolute;
+      bottom: 24px;
+      right: 14px;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .map-ctrl-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .map-ctrl-btn:hover,
+    .map-ctrl-btn.active {
+      background: var(--accent-dark);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    /* Price Markers on Google Map */
+    .bds-map-pin {
+      background: var(--accent-dark);
+      color: #ffffff;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(13, 25, 39, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transform: translate(-50%, -50%);
+      display: inline-block;
+    }
+
+    .bds-map-pin:hover,
+    .bds-map-pin.active {
+      background: var(--accent-gold);
+      color: var(--accent-dark);
+      border-color: var(--accent-dark);
+      transform: translate(-50%, -50%) scale(1.16);
+      z-index: 999 !important;
+    }
+
+    /* Map Popup */
+    .leaflet-popup-content-wrapper {
+      border-radius: 10px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    .leaflet-popup-content {
+      margin: 0 !important;
+      width: 240px !important;
+    }
+    .map-popup-card img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      display: block;
+    }
+    .map-popup-body { padding: 10px 12px; }
+    .map-popup-price { color: var(--accent-gold-dark); font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+    .map-popup-title {
+      font-size: 12.5px; font-weight: 700; color: var(--text-main); line-height: 1.35; margin-bottom: 8px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .map-popup-btn {
+      display: block; width: 100%; text-align: center; background: var(--accent-dark); color: var(--accent-gold);
+      border: none; border-radius: 6px; padding: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Detail Modal */
+    .cat-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(13, 25, 39, 0.72); backdrop-filter: blur(4px);
+      z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .cat-modal-backdrop.open { display: flex; }
+    .cat-modal {
+      background: #ffffff; border-radius: 14px; max-width: 820px; width: 100%; max-height: 90vh;
+      overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); position: relative;
+    }
+    .cat-modal-close {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+      border: none; background: rgba(13, 25, 39, 0.85); color: #ffffff; font-size: 18px; cursor: pointer; z-index: 2;
+    }
+    .cat-modal-img { width: 100%; height: 300px; object-fit: cover; }
+    .cat-modal-body { padding: 24px 26px; }
+    .cat-modal-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .cat-modal-spec-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+    .cat-modal-spec-box small { display: block; font-size: 11px; color: #64748b; text-transform: uppercase; }
+    .cat-modal-spec-box strong { font-size: 13.5px; color: var(--text-main); }
+    .cat-modal-cta { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .cat-modal-btn-gold {
+      flex: 1; background: var(--accent-gold); color: var(--accent-dark); font-weight: 700;
+      text-align: center; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-size: 13.5px;
+    }
+    .cat-modal-btn-navy {
+      background: var(--accent-dark); color: #ffffff; font-weight: 600;
+      padding: 11px 18px; border-radius: 8px; text-decoration: none; font-size: 13.5px;
+    }
+    .cat-modal-btn-gmap {
+      background: #ffffff; color: var(--text-main); border: 1px solid #cbd5e1; font-weight: 600;
+      padding: 11px 16px; border-radius: 8px; text-decoration: none; font-size: 13px;
+    }
+
+    @media (max-width: 1024px) {
+      html, body { overflow: auto; height: auto; }
+      .map-search-layout { flex-direction: column-reverse; height: auto; }
+      .srp-panel { width: 100%; min-width: 0; max-width: none; height: auto; border-right: none; }
+      .map-panel { width: 100%; height: 360px; }
+    }
+
+    @media (max-width: 600px) {
+      .card-gallery { aspect-ratio: 2.2 / 1; min-height: 155px; }
+      .cat-modal-specs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Asteria Property — trang chủ">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">ASTERIA <small>PROPERTY</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Điều hướng chính">
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=ban">Nhà đất bán</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=ban-can-ho-chung-cu">Bán căn hộ chung cư</a>
+          <a href="category.html?cat=ban-chung-cu-mini-can-ho-dich-vu">Bán chung cư mini, căn hộ dịch vụ</a>
+          <a href="category.html?cat=ban-nha-rieng">Bán nhà riêng</a>
+          <a href="category.html?cat=ban-nha-biet-thu-lien-ke">Bán nhà biệt thự, liền kề</a>
+          <a href="category.html?cat=ban-nha-mat-pho">Bán nhà mặt phố</a>
+          <a href="category.html?cat=ban-shophouse-nha-pho-thuong-mai">Bán shophouse, nhà phố thương mại</a>
+          <a href="category.html?cat=ban-dat-nen-du-an">Bán đất nền dự án</a>
+          <a href="category.html?cat=ban-dat">Bán đất</a>
+          <a href="category.html?cat=ban-trang-trai-khu-nghi-duong">Bán trang trại, khu nghỉ dưỡng</a>
+          <a href="category.html?cat=ban-condotel">Bán condotel</a>
+          <a href="category.html?cat=ban-kho-nha-xuong">Bán kho, nhà xưởng</a>
+          <a href="category.html?cat=ban-loai-bat-dong-san-khac">Bán loại bất động sản khác</a>
+        </div>
+      </div>
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=thue">Nhà đất cho thuê</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=cho-thue-can-ho-chung-cu">Cho thuê căn hộ chung cư</a>
+          <a href="category.html?cat=cho-thue-nha-rieng">Cho thuê nhà riêng</a>
+          <a href="category.html?cat=cho-thue-nha-biet-thu-lien-ke">Cho thuê nhà biệt thự, liền kề</a>
+          <a href="category.html?cat=cho-thue-nha-mat-pho">Cho thuê nhà mặt phố</a>
+          <a href="category.html?cat=cho-thue-shophouse-nha-pho-thuong-mai">Cho thuê shophouse, nhà phố thương mại</a>
+          <a href="category.html?cat=cho-thue-van-phong">Cho thuê văn phòng</a>
+        </div>
+      </div>
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=du-an">Dự án</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=du-an-f1">Dự án F1 mở bán</a>
+          <a href="category.html?cat=can-ho-hang-sang">Căn hộ hạng sang</a>
+          <a href="category.html?cat=biet-thu-compound">Biệt thự &amp; Compound</a>
+          <a href="category.html?cat=gio-hang-doc-quyen">Giỏ hàng độc quyền</a>
+        </div>
+      </div>
+      <a href="news.html">Tin tức</a>
+      <a href="wiki.html">Wiki BDS</a>
+      <a href="analysis.html">Phân tích đánh giá</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="index.html#properties" class="header-heart-btn" title="Tin đã lưu" aria-label="Tin đã lưu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+      <a class="action-text-link" href="index.html#contact">Đăng nhập</a>
+      <span class="header-auth-sep" aria-hidden="true"></span>
+      <a class="action-text-link" href="index.html#contact">Đăng ký</a>
+      <a class="header-cta-btn" href="index.html#group-consignment">Đăng tin</a>
+      <button class="menu-button" type="button" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Điều hướng di động">
+      <a href="category.html?group=ban">Nhà đất bán</a>
+      <a href="category.html?group=thue">Nhà đất cho thuê</a>
+      <a href="category.html?group=du-an">Dự án</a>
+      <a href="news.html">Tin tức</a>
+      <a href="wiki.html">Wiki BDS</a>
+      <a href="analysis.html">Phân tích đánh giá</a>
+    </nav>
+  </header>
+
+  <!-- Khung tổng Split-screen dưới Header -->
+  <main class="map-search-layout" id="split-layout">
+    <!-- CỘT TRÁI: Bộ lọc + Danh sách tin (cuộn độc lập) -->
+    <section class="srp-panel">
+      <!-- 1. Khối Search & Quick Filter -->
+      <div class="srp-search-box">
+        <div class="srp-search-row">
+          <div class="srp-search-input-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="cat-search" placeholder="Nhập tên dự án, đường, mã căn (VD: Thủ Thiêm, Thảo Điền...)" />
+          </div>
+          <button type="button" class="srp-btn-search" id="btn-trigger-search">Tìm kiếm</button>
+        </div>
+
+        <div class="srp-filter-row">
+          <button type="button" class="srp-filter-pill" id="btn-filter-reset" title="Đặt lại bộ lọc">
+            <span>Bộ lọc</span>
+            <span class="srp-filter-badge" id="filter-count-badge">0</span>
+          </button>
+
+          <label class="srp-filter-pill srp-verified-toggle" id="btn-verified-toggle">
+            <span>Tin xác thực</span>
+            <input type="checkbox" id="chk-verified" />
+            <span class="srp-toggle-track"></span>
+          </label>
+
+          <select id="cat-category-select" class="srp-filter-pill"></select>
+          <select id="cat-district" class="srp-filter-pill">
+            <option value="all">Khu vực: Toàn quốc</option>
+            <option value="Quận 1">Quận 1</option>
+            <option value="Thủ Thiêm">Thủ Thiêm</option>
+            <option value="Thảo Điền">Thảo Điền</option>
+            <option value="Phú Mỹ Hưng">Phú Mỹ Hưng</option>
+            <option value="Bình Thạnh">Bình Thạnh</option>
+            <option value="Khác">Khu vực khác</option>
+          </select>
+
+          <select id="cat-area-filter" class="srp-filter-pill">
+            <option value="all">Diện tích: Tất cả</option>
+            <option value="small">Dưới 100 m²</option>
+            <option value="medium">100 – 250 m²</option>
+            <option value="large">Trên 250 m²</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 2. Header danh mục & Thanh sắp xếp -->
+      <div class="srp-header">
+        <nav class="srp-breadcrumb">
+          <a href="index.html">Trang chủ</a> <span>/</span>
+          <span id="bc-group">Danh mục</span> <span>/</span>
+          <strong id="bc-title">Bất động sản</strong>
+        </nav>
+
+        <h1 class="srp-title" id="bds-page-title">Bảng Giá Bất Động Sản T11/2026</h1>
+
+        <div class="srp-toolbar">
+          <span class="srp-count" id="cat-count">Hiện có <strong>14</strong> bất động sản.</span>
+          <div class="srp-sort">
+            <button type="button" class="bds-open-map-btn" id="btn-open-map">🗺️ Mở bản đồ</button>
+            <select id="SortBy" class="sort-select">
+              <option value="default">Sắp xếp: Mặc định</option>
+              <option value="verified">Tin xác thực xếp trước</option>
+              <option value="price-asc">Giá thấp đến cao</option>
+              <option value="price-desc">Giá cao đến thấp</option>
+              <option value="area-desc">Diện tích lớn đến nhỏ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      
+
+      <!-- 3. Danh sách thẻ tin đăng -->
+      <div class="srp-list" id="product-lists-web"></div>
+    </section>
+
+    <!-- CỘT PHẢI: Bản đồ Google Maps (cố định) -->
+    <aside class="map-panel" id="map-container">
+      <div id="google-map-container"></div>
+      <button type="button" class="map-close-btn" id="btn-close-map">✕ Đóng bản đồ</button>
+      <div class="map-custom-controls">
+        <button type="button" class="map-ctrl-btn" id="btn-map-layer" title="Chuyển chế độ Vệ tinh / Bản đồ">🛰️</button>
+        <button type="button" class="map-ctrl-btn" id="btn-map-reset" title="Căn giữa tất cả bất động sản">⌖</button>
+        <button type="button" class="map-ctrl-btn" id="btn-map-zoom-in" title="Phóng to">+</button>
+        <button type="button" class="map-ctrl-btn" id="btn-map-zoom-out" title="Thu nhỏ">−</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- DETAIL MODAL -->
+  <div class="cat-modal-backdrop" id="cat-modal-backdrop" aria-hidden="true">
+    <div class="cat-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="cat-modal-close" id="cat-modal-close" aria-label="Đóng">×</button>
+      <img src="" alt="" class="cat-modal-img" id="modal-img">
+      <div class="cat-modal-body">
+        <div style="font-size:12px;font-weight:700;color:#b39264;text-transform:uppercase;margin-bottom:6px;" id="modal-loc"></div>
+        <h2 id="modal-title" style="font-family:var(--serif);margin:0 0 8px;color:#0f172a;font-size:22px;"></h2>
+        <div style="font-size:22px;font-weight:800;color:#b39264;" id="modal-price"></div>
+        <div class="cat-modal-specs">
+          <div class="cat-modal-spec-box"><small>Diện tích</small><strong id="modal-area"></strong></div>
+          <div class="cat-modal-spec-box"><small>Thông số</small><strong id="modal-specs"></strong></div>
+          <div class="cat-modal-spec-box"><small>Pháp lý</small><strong id="modal-legal"></strong></div>
+        </div>
+        <p id="modal-desc" style="color:#475569;font-size:14px;line-height:1.6;"></p>
+        <div class="cat-modal-cta">
+          <a href="index.html#contact" class="cat-modal-btn-gold">Đặt lịch xem cùng <span id="modal-adv"></span></a>
+          <a href="tel:0901234567" class="cat-modal-btn-navy" id="modal-tel">Gọi ngay</a>
+          <a href="#" target="_blank" rel="noopener" class="cat-modal-btn-gmap" id="modal-gmap">Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="catalog-data.js?v=80"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const catSlug = params.get('cat');
+      const groupSlug = params.get('group');
+      const catalog = window.ASTERIA_CATALOG;
+      if (!catalog) return;
+
+      const activeConfig = catSlug ? catalog.bySlug[catSlug] : null;
+      const activeGroup = activeConfig ? activeConfig.group : (groupSlug || 'ban');
+      const groupNames = { ban: 'Nhà đất bán', thue: 'Nhà đất cho thuê', 'du-an': 'Dự án' };
+      const gLabel = (activeConfig && activeConfig.groupLabel) || groupNames[activeGroup] || 'Danh mục bất động sản';
+      const groupConfigs = catalog.configs.filter(c => c.group === activeGroup);
+
+      let baseItems = [];
+      if (activeConfig) {
+        baseItems = activeConfig.items.slice();
+        document.title = `${activeConfig.title} — Asteria Property`;
+        document.getElementById('bc-group').innerHTML = `<a href="category.html?group=${activeGroup}">${activeConfig.groupLabel}</a>`;
+        document.getElementById('bc-title').textContent = activeConfig.title;
+        document.getElementById('bds-page-title').textContent = `Bảng Giá ${activeConfig.title} T11/2026`;
+      } else {
+        baseItems = groupConfigs.flatMap(c => catalog.bySlug[c.slug].items);
+        document.title = `${gLabel} — Asteria Property`;
+        document.getElementById('bc-group').textContent = 'Danh mục';
+        document.getElementById('bc-title').textContent = gLabel;
+        document.getElementById('bds-page-title').textContent = `Bảng Giá ${gLabel} Toàn Quốc T11/2026`;
+      }
+
+      // Render sub-category strip
+      // Populate Category Select Pill
+      const catSelect = document.getElementById('cat-category-select');
+      if (catSelect) {
+        catSelect.innerHTML = `<option value="">Phân loại: ${gLabel} (Tất cả)</option>` +
+          groupConfigs.map(c => `<option value="${c.slug}" ${activeConfig && activeConfig.slug === c.slug ? 'selected' : ''}>${c.title}</option>`).join('');
+        catSelect.addEventListener('change', (e) => {
+          if (e.target.value) {
+            window.location.href = `category.html?cat=${e.target.value}`;
+          } else {
+            window.location.href = `category.html?group=${activeGroup}`;
+          }
+        });
+      }
+
+      // Initialize Google Map via Leaflet
+      const mapEl = document.getElementById('google-map-container');
+      let map = null;
+      let roadLayer = null;
+      let satLayer = null;
+      let isSatellite = false;
+      let markersLayer = null;
+
+      if (window.L && mapEl) {
+        map = L.map('google-map-container', { zoomControl: false }).setView([10.7769, 106.7150], 12);
+        roadLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: 'Google Maps' });
+        satLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: 'Google Satellite' });
+        roadLayer.addTo(map);
+        markersLayer = L.layerGroup().addTo(map);
+      }
+
+      const feedEl = document.getElementById('product-lists-web');
+      const countEl = document.getElementById('cat-count');
+      const searchEl = document.getElementById('cat-search');
+      const distEl = document.getElementById('cat-district');
+      const areaEl = document.getElementById('cat-area-filter');
+      const sortEl = document.getElementById('SortBy');
+      const verifiedLabel = document.getElementById('btn-verified-toggle');
+      const verifiedChk = document.getElementById('chk-verified');
+      const filterBadge = document.getElementById('filter-count-badge');
+      let currentFiltered = baseItems.slice();
+
+      function maskPhone(phone) {
+        return phone.slice(0, -3) + '***';
+      }
+
+      function getInitials(name) {
+        return name.split(' ').slice(-2).map(w => w[0]).join('').toUpperCase();
+      }
+
+      function syncMapMarkers(items) {
+        if (!map || !markersLayer) return;
+        markersLayer.clearLayers();
+        const bounds = [];
+        items.forEach(item => {
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="bds-map-pin" id="pin-${item.id}">${item.priceDisplay}</div>`,
+            iconSize: [0, 0]
+          });
+          const marker = L.marker([item.lat, item.lng], { icon }).addTo(markersLayer);
+          const popupHtml = `
+            <div class="map-popup-card">
+              <img src="${item.photo}" alt="${item.title}">
+              <div class="map-popup-body">
+                <div class="map-popup-price">${item.priceDisplay} · ${item.areaDisplay}</div>
+                <div class="map-popup-title">${item.title}</div>
+                <button type="button" class="map-popup-btn" onclick="window.__openCatModal('${item.id}')">Xem chi tiết →</button>
+              </div>
+            </div>
+          `;
+          marker.bindPopup(popupHtml);
+          marker.on('click', () => {
+            const targetCard = document.querySelector(`.srp-card[data-id="${item.id}"]`);
+            if (targetCard) {
+              targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              targetCard.style.boxShadow = '0 0 0 2px #b39264';
+              setTimeout(() => { targetCard.style.boxShadow = ''; }, 1800);
+            }
+          });
+          bounds.push([item.lat, item.lng]);
+        });
+        if (bounds.length) {
+          map.fitBounds(bounds, { padding: [45, 45], maxZoom: 14 });
+        }
+      }
+
+      function render() {
+        const kw = (searchEl.value || '').trim().toLowerCase();
+        const dist = distEl.value;
+        const areaOpt = areaEl.value;
+        const sort = sortEl.value;
+        const onlyVerified = verifiedChk.checked;
+
+        let activeFilterCount = 0;
+        if (onlyVerified) activeFilterCount++;
+        if (dist !== 'all') activeFilterCount++;
+        if (areaOpt !== 'all') activeFilterCount++;
+        if (kw) activeFilterCount++;
+        filterBadge.textContent = activeFilterCount;
+
+        let filtered = baseItems.filter(item => {
+          if (onlyVerified && !item.verified) return false;
+          if (dist !== 'all' && item.district !== dist) return false;
+          if (areaOpt === 'small' && item.areaNum >= 100) return false;
+          if (areaOpt === 'medium' && (item.areaNum < 100 || item.areaNum > 250)) return false;
+          if (areaOpt === 'large' && item.areaNum <= 250) return false;
+          if (kw) {
+            const hay = `${item.title} ${item.location} ${item.project} ${item.code}`.toLowerCase();
+            if (!hay.includes(kw)) return false;
+          }
+          return true;
+        });
+
+        if (sort === 'verified') filtered.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
+        else if (sort === 'price-asc') filtered.sort((a, b) => a.priceNum - b.priceNum);
+        else if (sort === 'price-desc') filtered.sort((a, b) => b.priceNum - a.priceNum);
+        else if (sort === 'area-desc') filtered.sort((a, b) => b.areaNum - a.areaNum);
+
+        currentFiltered = filtered;
+        countEl.innerHTML = `Hiện có <strong>${filtered.length}</strong> bất động sản.`;
+
+        if (!filtered.length) {
+          feedEl.innerHTML = `<div style="text-align:center;padding:48px 20px;color:#64748b;">Không tìm thấy bất động sản phù hợp. Vui lòng thử lại với bộ lọc khác.</div>`;
+          syncMapMarkers([]);
+          return;
+        }
+
+        feedEl.innerHTML = filtered.map(item => {
+          const imgs = item.gallery || [item.photo];
+          const isThree = imgs.length === 3;
+          const galleryHtml = isThree
+            ? `
+              <div class="card-gallery card-gallery--3-photos">
+                <div class="gallery-item gallery-item--main"><img src="${imgs[0]}" alt="${item.title}" loading="lazy"></div>
+                <div class="gallery-item gallery-item--sub-top"><img src="${imgs[1]}" alt="${item.project}" loading="lazy"></div>
+                <div class="gallery-item gallery-item--sub-bl"><img src="${imgs[2]}" alt="${item.location}" loading="lazy"></div>
+                <span class="card-badge">${item.badge}</span>
+                <span class="card-photo-count">🖼 ${imgs.length}</span>
+              </div>
+            `
+            : `
+              <div class="card-gallery">
+                <div class="gallery-item gallery-item--main"><img src="${imgs[0]}" alt="${item.title}" loading="lazy"></div>
+                <div class="gallery-item gallery-item--sub-top"><img src="${imgs[1] || imgs[0]}" alt="${item.project}" loading="lazy"></div>
+                <div class="gallery-item gallery-item--sub-bl"><img src="${imgs[2] || imgs[0]}" alt="${item.location}" loading="lazy"></div>
+                <div class="gallery-item gallery-item--sub-br"><img src="${imgs[3] || imgs[0]}" alt="${item.categoryTitle}" loading="lazy"></div>
+                <span class="card-badge">${item.badge}</span>
+                <span class="card-photo-count">🖼 ${imgs.length}</span>
+              </div>
+            `;
+
+          return `
+            <article class="srp-card" data-id="${item.id}">
+              <div class="card-link">
+                ${galleryHtml}
+                <div class="srp-card-body">
+                  <div class="srp-card-title">
+                    ${item.verified ? '<span class="verified-tag">Xác thực</span>' : ''}
+                    ${item.title}
+                  </div>
+                  <div class="card-specs">
+                    <span class="spec-price">${item.priceDisplay}</span>
+                    <span class="spec-dot">·</span>
+                    <span class="spec-area">${item.areaDisplay}</span>
+                    <span class="spec-dot">·</span>
+                    <span class="spec-ppm">${item.pricePerSqm}</span>
+                    <span class="spec-dot">·</span>
+                    <span class="spec-meta">${item.specs}</span>
+                    <span class="spec-dot">·</span>
+                    <span class="spec-location">📍 ${item.district}</span>
+                  </div>
+                  <p class="card-desc">${item.description}</p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <div class="agent-info">
+                  <div class="agent-avatar">${getInitials(item.advisor.name)}</div>
+                  <div>
+                    <div class="agent-name">${item.advisor.name}</div>
+                    <div class="agent-time">Đăng hôm nay · ${item.code}</div>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn-phone" data-phone="${item.advisor.phone}">📞 <span>${maskPhone(item.advisor.phone)} · Hiện số</span></button>
+                  <button type="button" class="btn-save" aria-label="Lưu tin" title="Lưu tin">♡</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        syncMapMarkers(filtered);
+      }
+
+      // 2-way hover sync: Card -> Map Pin
+      feedEl.addEventListener('mouseover', (e) => {
+        const card = e.target.closest('.srp-card');
+        if (!card) return;
+        const pin = document.getElementById(`pin-${card.dataset.id}`);
+        if (pin) pin.classList.add('active');
+      });
+
+      feedEl.addEventListener('mouseout', (e) => {
+        const card = e.target.closest('.srp-card');
+        if (!card) return;
+        const pin = document.getElementById(`pin-${card.dataset.id}`);
+        if (pin) pin.classList.remove('active');
+      });
+
+      // Card clicks
+      feedEl.addEventListener('click', (e) => {
+        const phoneBtn = e.target.closest('.btn-phone');
+        if (phoneBtn) {
+          e.stopPropagation();
+          phoneBtn.querySelector('span').textContent = phoneBtn.dataset.phone;
+          return;
+        }
+        const saveBtn = e.target.closest('.btn-save');
+        if (saveBtn) {
+          e.stopPropagation();
+          saveBtn.classList.toggle('saved');
+          saveBtn.textContent = saveBtn.classList.contains('saved') ? '♥' : '♡';
+          return;
+        }
+        const card = e.target.closest('.srp-card');
+        if (card) {
+          window.__openCatModal(card.dataset.id);
+        }
+      });
+
+      // Modal logic
+      const backdrop = document.getElementById('cat-modal-backdrop');
+      const closeBtn = document.getElementById('cat-modal-close');
+
+      window.__openCatModal = function (id) {
+        const item = baseItems.find(x => x.id === id);
+        if (!item) return;
+        document.getElementById('modal-img').src = item.photo;
+        document.getElementById('modal-loc').textContent = `${item.categoryTitle} · ${item.location}`;
+        document.getElementById('modal-title').textContent = item.title;
+        document.getElementById('modal-price').textContent = `${item.priceDisplay} (${item.pricePerSqm})`;
+        document.getElementById('modal-area').textContent = item.areaDisplay;
+        document.getElementById('modal-specs').textContent = item.specs;
+        document.getElementById('modal-legal').textContent = item.legal;
+        document.getElementById('modal-desc').textContent = item.description;
+        document.getElementById('modal-adv').textContent = item.advisor.name;
+        document.getElementById('modal-tel').href = `tel:${item.advisor.phone.replace(/\s+/g, '')}`;
+        document.getElementById('modal-tel').textContent = `Gọi ${item.advisor.phone}`;
+        document.getElementById('modal-gmap').href = `https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lng}`;
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+      };
+
+      closeBtn.addEventListener('click', () => {
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+      });
+
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Map Controls
+      const splitLayout = document.getElementById('split-layout');
+      document.getElementById('btn-close-map').addEventListener('click', () => {
+        splitLayout.classList.add('map-closed');
+      });
+      document.getElementById('btn-open-map').addEventListener('click', () => {
+        splitLayout.classList.remove('map-closed');
+        if (map) setTimeout(() => map.invalidateSize(), 200);
+      });
+      document.getElementById('btn-map-zoom-in').addEventListener('click', () => map && map.zoomIn());
+      document.getElementById('btn-map-zoom-out').addEventListener('click', () => map && map.zoomOut());
+      document.getElementById('btn-map-reset').addEventListener('click', () => syncMapMarkers(currentFiltered));
+      document.getElementById('btn-map-layer').addEventListener('click', function () {
+        if (!map) return;
+        isSatellite = !isSatellite;
+        this.classList.toggle('active', isSatellite);
+        if (isSatellite) {
+          map.removeLayer(roadLayer);
+          satLayer.addTo(map);
+        } else {
+          map.removeLayer(satLayer);
+          roadLayer.addTo(map);
+        }
+      });
+
+      // Filter listeners
+      verifiedChk.addEventListener('change', () => {
+        verifiedLabel.classList.toggle('active', verifiedChk.checked);
+        render();
+      });
+      document.getElementById('btn-filter-reset').addEventListener('click', () => {
+        searchEl.value = '';
+        distEl.value = 'all';
+        areaEl.value = 'all';
+        verifiedChk.checked = false;
+        verifiedLabel.classList.remove('active');
+        sortEl.value = 'default';
+        render();
+      });
+      searchEl.addEventListener('input', render);
+      document.getElementById('btn-trigger-search').addEventListener('click', render);
+      distEl.addEventListener('change', render);
+      areaEl.addEventListener('change', render);
+      sortEl.addEventListener('change', render);
+
+      // Mobile menu
+      const menuBtn = document.querySelector('.menu-button');
+      const mobileNav = document.querySelector('.mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', () => mobileNav.classList.toggle('open'));
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

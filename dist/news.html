@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tin tức bất động sản mới nhất — Asteria Property</title>
+  <meta name="description" content="Thông tin mới, đầy đủ, hấp dẫn về thị trường bất động sản Việt Nam thông qua dữ liệu lớn về giá, giao dịch, nguồn cung - cầu và khảo sát thực tế của đội ngũ phóng viên, biên tập của Batdongsan.com.vn và Asteria Property.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=72">
+  <style>
+    /* ======================================================================
+       BATDONGSAN.COM.VN HIGH-FIDELITY NEWSROOM REPLICA
+       Theme: Minimalist Editorial White (#ffffff / #2c2c2c / #b39264 & #e03c31)
+       ====================================================================== */
+
+    :root {
+      --bds-red: #e03c31;
+      --bds-gold: #b39264;
+      --bds-gold-hover: #9c7b4f;
+      --bds-dark: #2c2c2c;
+      --bds-body: #444444;
+      --bds-muted: #8c8c8c;
+      --bds-border: #f0f0f0;
+      --bds-line-dark: #e8e8e8;
+      --bds-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bds-bg);
+      color: var(--bds-dark);
+      font-family: 'Roboto', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding-top: 64px;
+      margin: 0;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fixed Clean Header */
+    .site-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      height: 64px !important;
+      background: #ffffff !important;
+      border-bottom: 1px solid #e8e8e8 !important;
+      color: #2c2c2c !important;
+      z-index: 1000 !important;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03) !important;
+      padding: 0 clamp(16px, 3.5vw, 60px) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+    }
+
+    .site-header .brand {
+      color: #2c2c2c !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .site-header .brand-mark i {
+      border-color: #2c2c2c !important;
+    }
+    .site-header .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 64px;
+    }
+    .site-header .desktop-nav > a,
+    .site-header .desktop-nav .nav-item-dropdown > a {
+      color: #2c2c2c !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      text-decoration: none !important;
+      padding: 0 12px !important;
+      height: 64px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      position: relative !important;
+      transition: color .2s ease;
+    }
+    .site-header .desktop-nav > a:hover,
+    .site-header .desktop-nav .nav-item-dropdown:hover > a {
+      color: var(--bds-gold) !important;
+    }
+
+    /* Active State matching user reference */
+    .site-header .desktop-nav > a.active,
+    .site-header .desktop-nav .nav-item-dropdown > a.active {
+      color: var(--bds-gold) !important;
+      font-weight: 600 !important;
+    }
+    .site-header .desktop-nav > a:after,
+    .site-header .desktop-nav .nav-item-dropdown > a:after {
+      content: "" !important;
+      position: absolute !important;
+      left: 10px !important;
+      width: calc(100% - 20px) !important;
+      bottom: 0 !important;
+      height: 2.5px !important;
+      border-radius: 2px 2px 0 0 !important;
+      background: var(--bds-gold) !important;
+      transform: scaleX(0) !important;
+      transform-origin: center !important;
+      transition: transform 0.2s ease !important;
+    }
+    .site-header .desktop-nav > a.active:after {
+      transform: scaleX(1) !important;
+    }
+    .site-header .desktop-nav > a:hover:after,
+    .site-header .desktop-nav .nav-item-dropdown:hover > a:after {
+      transform: scaleX(1) !important;
+    }
+
+    .site-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .site-header .action-text-link {
+      color: #2c2c2c !important;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .site-header .action-text-link:hover {
+      color: var(--bds-gold) !important;
+    }
+    .site-header .header-auth-sep {
+      width: 1px;
+      height: 14px;
+      background: #e2e8f0;
+    }
+    .site-header .header-cta-btn {
+      padding: 7px 16px !important;
+      background: #111820 !important;
+      color: #ffffff !important;
+      border-radius: 4px !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      text-decoration: none !important;
+      transition: all .2s ease !important;
+    }
+    .site-header .header-cta-btn:hover {
+      background: var(--bds-gold) !important;
+    }
+
+    /* Dropdown */
+    .site-header .nav-item-dropdown {
+      position: relative;
+    }
+    .site-header .dropdown-menu {
+      position: absolute;
+      top: 64px;
+      left: 0;
+      min-width: 250px;
+      background: #ffffff;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+      padding: 6px 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      display: none;
+      z-index: 1010;
+    }
+    .site-header .nav-item-dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    .site-header .dropdown-menu a {
+      display: block;
+      padding: 8px 16px;
+      color: #2c2c2c;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: all .15s ease;
+    }
+    .site-header .dropdown-menu a:hover {
+      background: #f7f7f7;
+      color: var(--bds-gold);
+    }
+
+    /* MAIN CONTAINER */
+    .bds-news-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    /* CENTERED HEADER */
+    .bds-page-heading-block {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .bds-page-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2c2c2c;
+      margin: 0 0 10px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .bds-page-subtitle {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555555;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* TWO-COLUMN GRID */
+    .bds-main-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 992px) {
+      .bds-main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bds-left-col {
+      min-width: 0;
+    }
+
+    /* TOP HERO BLOCK (Clean balanced height 310px) */
+    .bds-hero-block {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      height: 310px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 768px) {
+      .bds-hero-block {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    /* Primary Hero Story */
+    .bds-hero-primary {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      height: 100%;
+      background: #111820;
+    }
+    @media (max-width: 768px) {
+      .bds-hero-primary {
+        aspect-ratio: 16 / 10;
+        height: auto;
+      }
+    }
+    .bds-hero-primary img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+    .bds-hero-primary:hover img {
+      transform: scale(1.03);
+    }
+    .bds-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 20px;
+      color: #ffffff;
+    }
+    .bds-hero-meta {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 6px;
+    }
+    .bds-hero-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      margin: 0;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Secondary Hero Stack (Distributed evenly) */
+    .bds-hero-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .bds-hero-side-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--bds-border);
+      cursor: pointer;
+    }
+    .bds-hero-side-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .bds-hero-side-meta {
+      font-size: 11.5px;
+      color: var(--bds-muted);
+      margin-bottom: 4px;
+    }
+    .bds-hero-side-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--bds-dark);
+      margin: 0;
+      transition: color .2s ease;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bds-hero-side-item:hover .bds-hero-side-title {
+      color: var(--bds-gold);
+    }
+
+    /* STREAM LIST OF ARTICLES (Horizontal Rows) */
+    .bds-articles-stream {
+      border-top: 1px solid var(--bds-border);
+    }
+
+    .bds-stream-row {
+      display: flex;
+      gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--bds-border);
+      cursor: pointer;
+      transition: background .15s ease;
+      border-radius: 4px;
+    }
+    .bds-stream-row:hover {
+      background: #fafafa;
+    }
+
+    @media (max-width: 580px) {
+      .bds-stream-row {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    .bds-stream-thumb-wrap {
+      position: relative;
+      width: 210px;
+      height: 130px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    @media (max-width: 580px) {
+      .bds-stream-thumb-wrap {
+        width: 100%;
+        height: 180px;
+      }
+    }
+    .bds-stream-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+    .bds-stream-row:hover .bds-stream-thumb-wrap img {
+      transform: scale(1.04);
+    }
+    .bds-tag-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(30, 41, 59, 0.88);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .bds-stream-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bds-stream-meta {
+      font-size: 12px;
+      color: var(--bds-muted);
+      margin-bottom: 5px;
+    }
+    .bds-stream-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--bds-dark);
+      margin: 0 0 6px;
+      transition: color .2s ease;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bds-stream-row:hover .bds-stream-title {
+      color: var(--bds-gold);
+    }
+    .bds-stream-sapo {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #555555;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* "Xem thêm" Button */
+    .bds-load-more-wrap {
+      text-align: center;
+      padding: 24px 0 10px;
+    }
+    .bds-load-more-btn {
+      display: inline-block;
+      border: 1px solid var(--bds-red);
+      color: var(--bds-red);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 28px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: all .2s ease;
+      text-decoration: none;
+    }
+    .bds-load-more-btn:hover {
+      background: var(--bds-red);
+      color: #ffffff;
+    }
+
+    /* RIGHT COLUMN: Sidebar */
+    .bds-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Widget 1: Bài viết được xem nhiều nhất */
+    .bds-sidebar-card {
+      border: 1px solid var(--bds-border);
+      border-radius: 4px;
+      padding: 18px 20px;
+      background: #ffffff;
+    }
+    .bds-sidebar-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--bds-dark);
+      margin: 0 0 16px;
+      line-height: 1.3;
+    }
+
+    .bds-trending-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bds-trending-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .bds-trending-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--bds-red);
+      color: var(--bds-red);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .bds-trending-item:nth-child(n+4) .bds-trending-num {
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+    .bds-trending-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--bds-dark);
+      margin: 0;
+      transition: color .2s;
+    }
+    .bds-trending-item:hover .bds-trending-title {
+      color: var(--bds-gold);
+    }
+
+    /* Widget 2: Tin tức theo tỉnh thành */
+    .bds-sidebar-plain {
+      background: transparent;
+      padding: 0;
+    }
+    .bds-region-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bds-region-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 0;
+      cursor: pointer;
+      border-bottom: 1px solid #f7f7f7;
+      text-decoration: none;
+      color: var(--bds-dark);
+      transition: color .2s ease;
+    }
+    .bds-region-item:hover {
+      color: var(--bds-gold);
+    }
+    .bds-region-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #e2e8f0;
+    }
+    .bds-region-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .bds-region-name {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    /* FOOTER (Clean 4 Mega Columns on Pristine White Background) */
+    .bds-mega-footer {
+      border-top: 1px solid #e8e8e8 !important;
+      background: #ffffff !important;
+      color: #2c2c2c !important;
+      padding: 44px 20px 36px !important;
+      margin-top: 50px !important;
+    }
+    .bds-footer-inner {
+      max-width: 1140px !important;
+      margin: 0 auto !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 28px !important;
+    }
+    @media (max-width: 900px) {
+      .bds-footer-inner {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+    @media (max-width: 540px) {
+      .bds-footer-inner {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    .bds-footer-col h4 {
+      font-size: 14.5px !important;
+      font-weight: 700 !important;
+      color: #2c2c2c !important;
+      margin: 0 0 14px !important;
+    }
+    .bds-footer-links {
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
+    .bds-footer-links a {
+      color: #555555 !important;
+      font-size: 13px !important;
+      text-decoration: none !important;
+      line-height: 1.4 !important;
+      transition: color .2s !important;
+    }
+    .bds-footer-links a:hover {
+      color: var(--bds-red) !important;
+    }
+    .bds-footer-links a.link-more {
+      color: var(--bds-red) !important;
+      font-weight: 600 !important;
+      margin-top: 3px !important;
+    }
+
+    .bds-copyright-bar {
+      max-width: 1140px !important;
+      margin: 32px auto 0 !important;
+      padding-top: 18px !important;
+      border-top: 1px solid #f0f0f0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      font-size: 12.5px !important;
+      color: #8c8c8c !important;
+      flex-wrap: wrap !important;
+      gap: 12px !important;
+    }
+
+    /* Modal Reader */
+    .news-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .news-modal-backdrop.open {
+      display: grid;
+    }
+    .news-modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 800px;
+      border-radius: 8px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+      position: relative;
+      margin: 30px auto;
+      overflow: hidden;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .news-modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 10;
+    }
+    .news-modal-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--bds-red);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .news-modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: #64748b;
+      transition: all .2s;
+    }
+    .news-modal-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .news-modal-body {
+      padding: 26px 26px 36px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .news-modal-title {
+      font-size: 23px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: #2c2c2c;
+      margin: 0 0 12px;
+    }
+    .news-modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--bds-muted);
+      font-size: 12.5px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f0f0f0;
+      margin-bottom: 18px;
+    }
+    .news-modal-sapo {
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 600;
+      color: #2c2c2c;
+      margin-bottom: 18px;
+    }
+    .news-modal-image-box {
+      margin-bottom: 18px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .news-modal-image-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .news-modal-paragraphs {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #333333;
+    }
+    .news-modal-paragraphs p {
+      margin-bottom: 16px;
+    }
+    .news-modal-source-banner {
+      background: #fafafa;
+      border: 1px dashed #d1d5db;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .news-modal-source-banner a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #2c2c2c;
+      color: #ffffff;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .news-modal-source-banner a:hover {
+      background: var(--bds-red);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SITE HEADER WITH TIN TỨC ACTIVE -->
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Asteria Property — trang chủ">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">ASTERIA <small>PROPERTY</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Điều hướng chính">
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=ban">Nhà đất bán</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=ban-can-ho-chung-cu">Bán căn hộ chung cư</a>
+          <a href="category.html?cat=ban-chung-cu-mini-can-ho-dich-vu">Bán chung cư mini, căn hộ dịch vụ</a>
+          <a href="category.html?cat=ban-nha-rieng">Bán nhà riêng</a>
+          <a href="category.html?cat=ban-nha-biet-thu-lien-ke">Bán nhà biệt thự, liền kề</a>
+          <a href="category.html?cat=ban-nha-mat-pho">Bán nhà mặt phố</a>
+          <a href="category.html?cat=ban-shophouse-nha-pho-thuong-mai">Bán shophouse, nhà phố thương mại</a>
+          <a href="category.html?cat=ban-dat-nen-du-an">Bán đất nền dự án</a>
+          <a href="category.html?cat=ban-dat">Bán đất</a>
+          <a href="category.html?cat=ban-trang-trai-khu-nghi-duong">Bán trang trại, khu nghỉ dưỡng</a>
+          <a href="category.html?cat=ban-condotel">Bán condotel</a>
+          <a href="category.html?cat=ban-kho-nha-xuong">Bán kho, nhà xưởng</a>
+          <a href="category.html?cat=ban-loai-bat-dong-san-khac">Bán loại bất động sản khác</a>
+        </div>
+      </div>
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=thue">Nhà đất cho thuê</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=cho-thue-can-ho-chung-cu">Cho thuê căn hộ chung cư</a>
+          <a href="category.html?cat=cho-thue-nha-rieng">Cho thuê nhà riêng</a>
+          <a href="category.html?cat=cho-thue-nha-biet-thu-lien-ke">Cho thuê nhà biệt thự, liền kề</a>
+          <a href="category.html?cat=cho-thue-nha-mat-pho">Cho thuê nhà mặt phố</a>
+          <a href="category.html?cat=cho-thue-shophouse-nha-pho-thuong-mai">Cho thuê shophouse, nhà phố thương mại</a>
+          <a href="category.html?cat=cho-thue-van-phong">Cho thuê văn phòng</a>
+        </div>
+      </div>
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=du-an">Dự án</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=du-an-f1">Dự án F1 mở bán</a>
+          <a href="category.html?cat=can-ho-hang-sang">Căn hộ hạng sang</a>
+          <a href="category.html?cat=biet-thu-compound">Biệt thự & Compound</a>
+          <a href="category.html?cat=gio-hang-doc-quyen">Giỏ hàng độc quyền</a>
+        </div>
+      </div>
+      <!-- Tin tức ACTIVE -->
+      <a href="news.html" class="active nav-link-active">Tin tức</a>
+      <a href="wiki.html">Wiki BDS</a>
+      <a href="analysis.html">Phân tích đánh giá</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="action-text-link" href="index.html#contact">Đăng nhập</a>
+      <span class="header-auth-sep" aria-hidden="true"></span>
+      <a class="action-text-link" href="index.html#contact">Đăng ký</a>
+      <a class="header-cta-btn" href="index.html#group-consignment">Đăng tin</a>
+    </div>
+  </header>
+
+  <!-- MAIN NEWS WRAPPER -->
+  <main class="bds-news-container">
+    
+    <!-- PAGE TITLE & SUBTITLE (Centered Batdongsan Style) -->
+    <header class="bds-page-heading-block">
+      <h1 class="bds-page-title">Tin tức bất động sản mới nhất</h1>
+      <p class="bds-page-subtitle">Thông tin mới, đầy đủ, hấp dẫn về thị trường bất động sản Việt Nam thông qua dữ liệu lớn về giá, giao dịch, nguồn cung - cầu và khảo sát thực tế của đội ngũ phóng viên, biên tập của Batdongsan.com.vn và Asteria Property.</p>
+    </header>
+
+    <!-- TWO-COLUMN LAYOUT -->
+    <div class="bds-main-layout">
+
+      <!-- LEFT COLUMN -->
+      <div class="bds-left-col">
+        
+        <!-- TOP HERO BLOCK (1 Big Story on Left + 3 Headlines on Right) -->
+        <section class="bds-hero-block" id="bds-hero-section">
+          <!-- Rendered by JS -->
+        </section>
+
+        <!-- STREAM ROWS OF ARTICLES -->
+        <section class="bds-articles-stream" id="bds-articles-stream">
+          <!-- Rendered by JS -->
+        </section>
+
+        <!-- Xem thêm Button -->
+        <div class="bds-load-more-wrap">
+          <button class="bds-load-more-btn" id="bds-load-more-btn">Xem thêm</button>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="bds-right-col">
+
+        <!-- Widget 1: Bài viết được xem nhiều nhất -->
+        <div class="bds-sidebar-card">
+          <h3 class="bds-sidebar-title">Bài viết được xem nhiều nhất</h3>
+          <ul class="bds-trending-list" id="bds-trending-list">
+            <!-- Rendered by JS -->
+          </ul>
+        </div>
+
+        <!-- Widget 2: Tin tức theo khu vực (Matching Screenshot 2) -->
+        <div class="bds-sidebar-plain">
+          <h3 class="bds-sidebar-title" style="margin-bottom: 12px;">Tin tức theo khu vực</h3>
+          <ul class="bds-region-list" id="bds-region-list">
+            <li class="bds-region-item" data-region="Đồng Nai">
+              <div class="bds-region-thumb"><img src="assets/land-1.jpg" alt="Đồng Nai"></div>
+              <span class="bds-region-name">Đồng Nai</span>
+            </li>
+            <li class="bds-region-item" data-region="Hải Phòng">
+              <div class="bds-region-thumb"><img src="assets/wh-1.jpg" alt="Hải Phòng"></div>
+              <span class="bds-region-name">Hải Phòng</span>
+            </li>
+            <li class="bds-region-item" data-region="Hưng Yên">
+              <div class="bds-region-thumb"><img src="assets/apt-1.jpg" alt="Hưng Yên"></div>
+              <span class="bds-region-name">Hưng Yên</span>
+            </li>
+            <li class="bds-region-item" data-region="Khánh Hòa">
+              <div class="bds-region-thumb"><img src="assets/resort-1.jpg" alt="Khánh Hòa"></div>
+              <span class="bds-region-name">Khánh Hòa</span>
+            </li>
+            <li class="bds-region-item" data-region="Long An">
+              <div class="bds-region-thumb"><img src="assets/land-2.jpg" alt="Long An"></div>
+              <span class="bds-region-name">Long An</span>
+            </li>
+            <li class="bds-region-item" data-region="Quảng Nam">
+              <div class="bds-region-thumb"><img src="assets/resort-2.jpg" alt="Quảng Nam"></div>
+              <span class="bds-region-name">Quảng Nam</span>
+            </li>
+            <li class="bds-region-item" data-region="Quảng Ninh">
+              <div class="bds-region-thumb"><img src="assets/villa-1.jpg" alt="Quảng Ninh"></div>
+              <span class="bds-region-name">Quảng Ninh</span>
+            </li>
+            <li class="bds-region-item" data-region="Hồ Chí Minh">
+              <div class="bds-region-thumb"><img src="assets/cat-apartment.jpg" alt="TP. Hồ Chí Minh"></div>
+              <span class="bds-region-name">TP. Hồ Chí Minh</span>
+            </li>
+            <li class="bds-region-item" data-region="Hà Nội">
+              <div class="bds-region-thumb"><img src="assets/apt-2.jpg" alt="Hà Nội"></div>
+              <span class="bds-region-name">Hà Nội</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- BATDONGSAN.COM.VN 4 MEGA COLUMNS FOOTER (Matching Screenshot 2) -->
+  <div class="bds-mega-footer" role="contentinfo">
+    <div class="bds-footer-inner">
+      <!-- Col 1: Chủ đề nổi bật -->
+      <div class="bds-footer-col">
+        <h4>Chủ đề nổi bật</h4>
+        <ul class="bds-footer-links">
+          <li><a href="news.html">Tin tức bất động sản</a></li>
+          <li><a href="category.html?region=hanoi">Bất động sản Hà Nội</a></li>
+          <li><a href="category.html?region=hcmc">Bất động sản Hồ Chí Minh</a></li>
+          <li><a href="news.html">Báo cáo thị trường</a></li>
+          <li><a href="category.html?group=ban">Mua bất động sản</a></li>
+          <li><a href="category.html?group=ban">Bán bất động sản</a></li>
+          <li><a href="category.html?group=thue">Thuê bất động sản</a></li>
+          <li><a href="news.html">Quy hoạch - Pháp lý</a></li>
+          <li><a href="news.html">Tài chính bất động sản</a></li>
+          <li><a href="news.html">Video đánh giá dự án</a></li>
+          <li><a href="news.html" class="link-more">Xem thêm</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 2: BĐS bán / cho thuê tại Hà Nội -->
+      <div class="bds-footer-col">
+        <h4>Bất động sản bán / cho thuê tại Hà Nội</h4>
+        <ul class="bds-footer-links">
+          <li><a href="category.html?cat=cho-thue-can-ho-chung-cu">Cho thuê căn hộ chung cư tại Hà Nội</a></li>
+          <li><a href="category.html?cat=cho-thue-nha-rieng">Cho thuê nhà riêng Hà Nội</a></li>
+          <li><a href="category.html?cat=cho-thue-nha-biet-thu-lien-ke">Cho thuê nhà biệt thự, liền kề Hà Nội</a></li>
+          <li><a href="category.html?cat=cho-thue-nha-mat-pho">Cho thuê nhà mặt phố Hà Nội</a></li>
+          <li><a href="category.html?cat=cho-thue-shophouse-nha-pho-thuong-mai">Cho thuê shophouse Hà Nội</a></li>
+          <li><a href="category.html?cat=cho-thue-nha-rieng">Cho thuê nhà trọ, phòng trọ Hà Nội</a></li>
+          <li><a href="category.html?cat=cho-thue-van-phong">Cho thuê văn phòng Hà Nội</a></li>
+          <li><a href="category.html?cat=ban-kho-nha-xuong">Cho thuê sang nhượng cửa hàng, ki ốt Hà Nội</a></li>
+          <li><a href="category.html?cat=ban-kho-nha-xuong">Cho thuê kho, nhà xưởng, đất Hà Nội</a></li>
+          <li><a href="category.html?cat=ban-chung-cu-mini-can-ho-dich-vu">Cho thuê căn hộ chung cư mini Hà Nội</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: BĐS bán / cho thuê tại Hồ Chí Minh -->
+      <div class="bds-footer-col">
+        <h4>Bất động sản bán / cho thuê tại Hồ Chí Minh</h4>
+        <ul class="bds-footer-links">
+          <li><a href="category.html?cat=cho-thue-can-ho-chung-cu">Cho thuê căn hộ chung cư tại Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=cho-thue-nha-rieng">Cho thuê nhà riêng Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=cho-thue-nha-biet-thu-lien-ke">Cho thuê nhà biệt thự, liền kề Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=cho-thue-nha-mat-pho">Cho thuê nhà mặt phố Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=cho-thue-shophouse-nha-pho-thuong-mai">Cho thuê shophouse Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=cho-thue-nha-rieng">Cho thuê nhà trọ, phòng trọ Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=cho-thue-van-phong">Cho thuê văn phòng Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=ban-kho-nha-xuong">Cho thuê sang nhượng cửa hàng, ki ốt Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=ban-kho-nha-xuong">Cho thuê kho, nhà xưởng, đất Hồ Chí Minh</a></li>
+          <li><a href="category.html?cat=ban-chung-cu-mini-can-ho-dich-vu">Cho thuê căn hộ chung cư mini Hồ Chí Minh</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Dự án nổi bật tại -->
+      <div class="bds-footer-col">
+        <h4>Dự án nổi bật tại</h4>
+        <ul class="bds-footer-links">
+          <li><a href="category.html?group=du-an">An Lạc Green Symphony</a></li>
+          <li><a href="category.html?group=du-an">Lidaco-Vinaconex 7</a></li>
+          <li><a href="category.html?group=du-an">An Thịnh Villa</a></li>
+          <li><a href="category.html?group=du-an">Thanh Bình Garden</a></li>
+          <li><a href="category.html?group=du-an">The Zurich</a></li>
+          <li><a href="category.html?group=du-an">Netland Building</a></li>
+          <li><a href="category.html?group=du-an">Epic Tower</a></li>
+          <li><a href="category.html?group=du-an">The Melody Residence Ciputra</a></li>
+          <li><a href="category.html?group=du-an">HUD Me Linh Central</a></li>
+          <li><a href="category.html?group=du-an">Center Point</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright & Licensing -->
+    <div class="bds-copyright-bar">
+      <span>Copyright © 2026 Asteria Property & Batdongsan.com.vn. All rights reserved.</span>
+      <span>Đồng bộ dữ liệu thời sự từ Báo 24h.com.vn</span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE ARTICLE READER MODAL -->
+  <div class="news-modal-backdrop" id="news-reader-modal" role="dialog" aria-modal="true">
+    <div class="news-modal-sheet">
+      <div class="news-modal-header">
+        <span class="news-modal-badge" id="modal-category-badge">TIN TỨC BẤT ĐỘNG SẢN</span>
+        <button class="news-modal-close" id="modal-close-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="news-modal-body">
+        <h2 class="news-modal-title" id="modal-article-title">Tiêu đề</h2>
+        <div class="news-modal-meta">
+          <span id="modal-article-time">30/11/2026</span>
+          <span>•</span>
+          <span id="modal-article-readtime">3 phút đọc</span>
+          <span>•</span>
+          <span id="modal-article-views">2,410 lượt xem</span>
+          <span>•</span>
+          <span style="color:var(--bds-gold); font-weight:700;">Nguồn: 24h.com.vn</span>
+        </div>
+        <div class="news-modal-sapo" id="modal-article-sapo"></div>
+        <div class="news-modal-image-box">
+          <img id="modal-article-image" src="" alt="Hình ảnh bài báo">
+        </div>
+        <div class="news-modal-paragraphs" id="modal-article-paragraphs"></div>
+        <div class="news-modal-source-banner">
+          <div>
+            <strong style="display:block; color:#2c2c2c; margin-bottom:2px;">Nguồn bài viết gốc</strong>
+            <span style="font-size:13px; color:#666;">Chuyên mục Bất động sản — Báo 24h.com.vn</span>
+          </div>
+          <a id="modal-original-link" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Xem bài gốc trên 24h.com.vn</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="news-data.js"></script>
+  <script>
+    (function() {
+      const articles = window.ASTERIA_NEWS_DATA || [];
+      let visibleCount = 8;
+
+      const heroSection = document.getElementById('bds-hero-section');
+      const streamSection = document.getElementById('bds-articles-stream');
+      const trendingList = document.getElementById('bds-trending-list');
+      const loadMoreBtn = document.getElementById('bds-load-more-btn');
+      const modal = document.getElementById('news-reader-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      // 1. Render Hero Block (1 primary + 3 side headlines)
+      function renderHero() {
+        if (articles.length === 0) return;
+
+        const primary = articles[0];
+        const sideItems = articles.slice(1, 4);
+
+        heroSection.innerHTML = `
+          <!-- Primary Hero Story -->
+          <article class="bds-hero-primary" data-id="${primary.id}">
+            <img src="${primary.image}" alt="${primary.title}" loading="lazy">
+            <div class="bds-hero-overlay">
+              <span class="bds-hero-meta">${primary.publishedAt} · ${primary.category}</span>
+              <h2 class="bds-hero-title">${primary.title}</h2>
+            </div>
+          </article>
+
+          <!-- Secondary Hero Stack -->
+          <div class="bds-hero-side">
+            ${sideItems.map(item => `
+              <div class="bds-hero-side-item" data-id="${item.id}">
+                <div class="bds-hero-side-meta">${item.publishedAt} · ${item.category}</div>
+                <h3 class="bds-hero-side-title">${item.title}</h3>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // 2. Render Stream Rows (Horizontal Items)
+      function renderStream() {
+        const streamItems = articles.slice(4, visibleCount);
+        streamSection.innerHTML = streamItems.map(item => `
+          <article class="bds-stream-row" data-id="${item.id}">
+            <div class="bds-stream-thumb-wrap">
+              <img src="${item.image}" alt="${item.title}" loading="lazy">
+              <span class="bds-tag-pill">TIN TỨC</span>
+            </div>
+            <div class="bds-stream-info">
+              <div class="bds-stream-meta">${item.publishedAt} · ${item.partnerSource || '24h.com.vn'}</div>
+              <h3 class="bds-stream-title">${item.title}</h3>
+              <p class="bds-stream-sapo">${item.summary}</p>
+            </div>
+          </article>
+        `).join('');
+
+        if (visibleCount >= articles.length) {
+          loadMoreBtn.style.display = 'none';
+        } else {
+          loadMoreBtn.style.display = 'inline-block';
+        }
+
+        attachCardClicks();
+      }
+
+      // 3. Render Sidebar "Bài viết được xem nhiều nhất"
+      function renderTrending() {
+        const sorted = [...articles].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+        trendingList.innerHTML = sorted.map((item, idx) => `
+          <li class="bds-trending-item" data-id="${item.id}">
+            <span class="bds-trending-num">${idx + 1}</span>
+            <p class="bds-trending-title">${item.title}</p>
+          </li>
+        `).join('');
+      }
+
+      // Card Click Handler
+      function attachCardClicks() {
+        document.querySelectorAll('[data-id]').forEach(elem => {
+          elem.onclick = () => {
+            const id = elem.getAttribute('data-id');
+            const target = articles.find(a => a.id === id);
+            if (target) openModal(target);
+          };
+        });
+      }
+
+      // Load More
+      loadMoreBtn.addEventListener('click', () => {
+        visibleCount += 5;
+        renderStream();
+      });
+
+      // Regional click filter
+      document.querySelectorAll('.bds-region-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const region = item.getAttribute('data-region');
+          const matched = articles.filter(a => 
+            a.title.toLowerCase().includes(region.toLowerCase()) || 
+            a.summary.toLowerCase().includes(region.toLowerCase())
+          );
+          if (matched.length > 0) {
+            openModal(matched[0]);
+          } else {
+            alert('Đang cập nhật thêm tin tức bất động sản tại khu vực ' + region + '. Vui lòng xem bản tin tổng hợp!');
+          }
+        });
+      });
+
+      // Open Modal
+      function openModal(article) {
+        document.getElementById('modal-category-badge').textContent = article.category.toUpperCase();
+        document.getElementById('modal-article-title').textContent = article.title;
+        document.getElementById('modal-article-time').textContent = article.publishedAt;
+        document.getElementById('modal-article-readtime').textContent = article.readTime;
+        document.getElementById('modal-article-views').textContent = (article.views || 1850).toLocaleString('vi-VN') + ' lượt xem';
+        document.getElementById('modal-article-sapo').textContent = article.summary;
+        
+        const mainImg = document.getElementById('modal-article-image');
+        mainImg.src = article.image;
+        mainImg.alt = article.title;
+
+        const parasContainer = document.getElementById('modal-article-paragraphs');
+        parasContainer.innerHTML = (article.content || [])
+          .map(p => `<p>${p}</p>`)
+          .join('');
+
+        const origLink = document.getElementById('modal-original-link');
+        origLink.href = article.sourceUrl || 'https://www.24h.com.vn/bat-dong-san-c792.html';
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      // Init
+      renderHero();
+      renderStream();
+      renderTrending();
+      attachCardClicks();
+
+      // Deep link
+      const urlParams = new URLSearchParams(window.location.search);
+      const readId = urlParams.get('read');
+      if (readId) {
+        const target = articles.find(a => a.id === readId);
+        if (target) openModal(target);
+      }
+    })();
+  </script>
+</body>
+</html>

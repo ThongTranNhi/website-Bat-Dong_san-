@@ -1,0 +1,22 @@
+:root {
+  /* MASTER RULE v2.0 Design Tokens */
+  --color-primary: #8e1d24;
+  --color-primary-hover: #73171d;
+  --color-secondary: #0f172a;
+  --color-accent: #c2410c;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-border: #e2e8f0;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+}

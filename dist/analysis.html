@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phân tích đánh giá — Batdongsan.com.vn & Asteria Property</title>
+  <meta name="description" content="Thông tin đa dạng và chuyên sâu với những phân tích, đánh giá về thị trường BĐS dựa trên dữ liệu lớn, khảo sát thực tế và chia sẻ kiến thức của các chuyên gia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --bds-red: #e03c31;
+      --bds-gold: #b39264;
+      --bds-dark: #111820;
+      --bds-subnav-bg: #1c2430;
+      --bds-border: #f0f0f0;
+      --bds-border-dark: #e8e8e8;
+      --bds-text-main: #2c2c2c;
+      --bds-text-muted: #71717a;
+      --bds-meta: #8c8c8c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--bds-text-main);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding-top: 64px;
+      margin: 0;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Main Header */
+    .site-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      height: 64px !important;
+      background: #ffffff !important;
+      border-bottom: 1px solid #e8e8e8 !important;
+      color: #2c2c2c !important;
+      z-index: 1000 !important;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03) !important;
+      padding: 0 clamp(16px, 3.5vw, 60px) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+    }
+    .site-header .brand {
+      color: #2c2c2c !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .site-header .brand-mark i {
+      border-color: #2c2c2c !important;
+    }
+    .site-header .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 64px;
+    }
+    .site-header .desktop-nav > a,
+    .site-header .desktop-nav .nav-item-dropdown > a {
+      color: #2c2c2c !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      text-decoration: none !important;
+      padding: 0 12px !important;
+      height: 64px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      position: relative !important;
+      transition: color .2s ease;
+    }
+    .site-header .desktop-nav > a:hover,
+    .site-header .desktop-nav .nav-item-dropdown:hover > a {
+      color: var(--bds-gold) !important;
+    }
+    .site-header .desktop-nav > a.active,
+    .site-header .desktop-nav .nav-item-dropdown > a.active {
+      color: var(--bds-gold) !important;
+      font-weight: 600 !important;
+    }
+    .site-header .desktop-nav > a:after,
+    .site-header .desktop-nav .nav-item-dropdown > a:after {
+      content: "" !important;
+      position: absolute !important;
+      left: 10px !important;
+      width: calc(100% - 20px) !important;
+      bottom: 0 !important;
+      height: 2.5px !important;
+      border-radius: 2px 2px 0 0 !important;
+      background: var(--bds-gold) !important;
+      transform: scaleX(0) !important;
+      transform-origin: center !important;
+      transition: transform 0.2s ease !important;
+    }
+    .site-header .desktop-nav > a.active:after {
+      transform: scaleX(1) !important;
+    }
+    .site-header .desktop-nav > a:hover:after,
+    .site-header .desktop-nav .nav-item-dropdown:hover > a:after {
+      transform: scaleX(1) !important;
+    }
+    .site-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .site-header .action-text-link {
+      color: #2c2c2c !important;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .site-header .action-text-link:hover {
+      color: var(--bds-gold) !important;
+    }
+    .site-header .header-auth-sep {
+      width: 1px;
+      height: 14px;
+      background: #e2e8f0;
+    }
+    .site-header .header-cta-btn {
+      padding: 7px 16px !important;
+      background: #111820 !important;
+      color: #ffffff !important;
+      border-radius: 4px !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      text-decoration: none !important;
+      transition: all .2s ease !important;
+    }
+    .site-header .header-cta-btn:hover {
+      background: var(--bds-gold) !important;
+    }
+
+    .site-header .nav-item-dropdown {
+      position: relative;
+    }
+    .site-header .dropdown-menu {
+      position: absolute;
+      top: 64px;
+      left: 0;
+      min-width: 250px;
+      background: #ffffff;
+      border: 1px solid #e8e8e8;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border-radius: 0 0 8px 8px;
+      padding: 8px 0;
+      display: none;
+      z-index: 1001;
+    }
+    .site-header .nav-item-dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    .site-header .dropdown-menu a {
+      display: block;
+      padding: 9px 20px;
+      color: #333333;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: all .15s ease;
+    }
+    .site-header .dropdown-menu a:hover {
+      background: #f6f8fb;
+      color: var(--bds-gold);
+      padding-left: 24px;
+    }
+
+    /* 2. Sub-navigation Bar (Dark Strip for Phân tích đánh giá) */
+    .bds-subnav-strip {
+      background: var(--bds-subnav-bg);
+      height: 42px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+    }
+    .bds-subnav-inner {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .bds-subnav-inner::-webkit-scrollbar {
+      display: none;
+    }
+    .bds-subnav-link {
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .15s ease;
+    }
+    .bds-subnav-link:hover {
+      color: #ffffff;
+    }
+    .bds-subnav-link.active {
+      color: #ffffff;
+      font-weight: 700;
+      border-bottom: 2px solid var(--bds-gold);
+      padding-bottom: 2px;
+    }
+
+    /* 3. Breadcrumb & Search Guide Bar */
+    .bds-breadcrumb-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--bds-meta);
+    }
+    .bds-bc-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bds-bc-left a {
+      color: var(--bds-meta);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .bds-bc-left a:hover {
+      color: var(--bds-gold);
+    }
+    .bds-bc-guide {
+      color: var(--bds-meta);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .bds-bc-guide:hover {
+      color: var(--bds-text-main);
+    }
+
+    /* 4. Page Header */
+    .bds-page-header {
+      max-width: 820px;
+      margin: 20px auto 32px;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .bds-page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--bds-text-main);
+      margin: 0 0 12px;
+      letter-spacing: -.01em;
+    }
+    .bds-page-desc {
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 5. Main Layout Container */
+    .bds-main-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* Top Featured Grid (2 Columns: Left 60%, Right 40%) */
+    .bds-hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 840px) {
+      .bds-hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bds-hero-primary {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #111820;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .bds-hero-primary img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .bds-hero-primary:hover img {
+      transform: scale(1.03);
+    }
+    .bds-hero-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.85) 100%);
+      pointer-events: none;
+    }
+    .bds-hero-primary-info {
+      position: relative;
+      z-index: 2;
+      padding: 24px;
+      color: #ffffff;
+    }
+    .bds-hero-primary-meta {
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+    .bds-hero-primary-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+    .bds-hero-primary:hover .bds-hero-primary-title {
+      color: #fbbf24;
+    }
+    .bds-hero-primary-desc {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .bds-hero-side-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .bds-hero-side-item {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--bds-border-dark);
+      cursor: pointer;
+    }
+    .bds-hero-side-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .bds-hero-side-meta {
+      font-size: 12px;
+      color: var(--bds-meta);
+      margin-bottom: 6px;
+    }
+    .bds-hero-side-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--bds-text-main);
+      margin: 0;
+      transition: color .15s ease;
+    }
+    .bds-hero-side-item:hover .bds-hero-side-title {
+      color: var(--bds-gold);
+    }
+
+    /* 6. Section "Chuyên mục" (4 Circular Icons matching phan_tich_ref.png) */
+    .bds-chuyen-muc-sec {
+      margin-bottom: 52px;
+      padding-top: 10px;
+    }
+    .bds-sec-heading {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--bds-text-main);
+      margin: 0 0 28px;
+    }
+    .bds-cm-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    @media (max-width: 680px) {
+      .bds-cm-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .bds-cm-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .bds-cm-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #fff8f5;
+      border: 1.5px solid #fecaca;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      color: #e03c31;
+      transition: all .25s ease;
+      box-shadow: 0 2px 6px rgba(224, 60, 49, 0.06);
+    }
+    .bds-cm-item:hover .bds-cm-icon {
+      transform: translateY(-4px);
+      background: #fee2e2;
+      border-color: #e03c31;
+      box-shadow: 0 6px 14px rgba(224, 60, 49, 0.15);
+    }
+    .bds-cm-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--bds-text-main);
+      transition: color .15s ease;
+    }
+    .bds-cm-item:hover .bds-cm-title {
+      color: #e03c31;
+    }
+
+    /* 7. Bottom Layout: Stream (68%) + Sidebar (32%) */
+    .bds-content-split {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 36px;
+    }
+    @media (max-width: 900px) {
+      .bds-content-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Stream List */
+    .bds-stream-item {
+      display: flex;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--bds-border);
+      cursor: pointer;
+    }
+    .bds-stream-item:first-child {
+      padding-top: 0;
+    }
+    @media (max-width: 580px) {
+      .bds-stream-item {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+    .bds-thumb-wrap {
+      width: 200px;
+      height: 125px;
+      flex-shrink: 0;
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    @media (max-width: 580px) {
+      .bds-thumb-wrap {
+        width: 100%;
+        height: 180px;
+      }
+    }
+    .bds-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s ease;
+    }
+    .bds-stream-item:hover .bds-thumb-wrap img {
+      transform: scale(1.04);
+    }
+    .bds-thumb-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(17, 24, 32, 0.85);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 6px;
+      border-radius: 2px;
+      letter-spacing: .02em;
+    }
+    .bds-stream-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .bds-stream-meta {
+      font-size: 12px;
+      color: var(--bds-meta);
+      margin-bottom: 6px;
+    }
+    .bds-stream-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--bds-text-main);
+      line-height: 1.4;
+      margin: 0 0 8px;
+      transition: color .15s ease;
+    }
+    .bds-stream-item:hover .bds-stream-title {
+      color: var(--bds-gold);
+    }
+    .bds-stream-desc {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+      margin: 0 0 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .bds-stream-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bds-tag-pill {
+      font-size: 11.5px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .bds-tag-pill:hover {
+      background: #e2e8f0;
+      color: var(--bds-text-main);
+    }
+
+    .bds-loadmore-wrap {
+      text-align: center;
+      margin-top: 32px;
+    }
+    .bds-loadmore-btn {
+      padding: 10px 32px;
+      background: #ffffff;
+      border: 1px solid #e03c31;
+      color: #e03c31;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .bds-loadmore-btn:hover {
+      background: #e03c31;
+      color: #ffffff;
+    }
+
+    /* Right Sidebar */
+    .bds-sidebar-box {
+      margin-bottom: 36px;
+    }
+    .bds-sidebar-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--bds-text-main);
+      margin: 0 0 18px;
+    }
+    .bds-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .bds-rank-item {
+      display: flex;
+      gap: 12px;
+      cursor: pointer;
+      align-items: flex-start;
+    }
+    .bds-rank-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid #fca5a5;
+      color: #e03c31;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .bds-rank-title {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--bds-text-main);
+      font-weight: 500;
+      margin: 0;
+      transition: color .15s ease;
+    }
+    .bds-rank-item:hover .bds-rank-title {
+      color: var(--bds-gold);
+    }
+
+    /* City Highlights Cards */
+    .bds-city-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .bds-city-card {
+      position: relative;
+      height: 90px;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .bds-city-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s ease;
+    }
+    .bds-city-card:hover img {
+      transform: scale(1.05);
+    }
+    .bds-city-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    }
+
+    /* 10 Province List */
+    .bds-prov-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bds-prov-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .bds-prov-thumb {
+      width: 38px;
+      height: 28px;
+      border-radius: 3px;
+      object-fit: cover;
+    }
+    .bds-prov-name {
+      font-size: 13.5px;
+      color: #334155;
+      font-weight: 500;
+      transition: color .15s ease;
+    }
+    .bds-prov-item:hover .bds-prov-name {
+      color: var(--bds-gold);
+    }
+
+    /* Footer */
+    .bds-mega-footer {
+      background: #ffffff !important;
+      color: #4b5563 !important;
+      border-top: 1px solid #e5e7eb;
+      padding: 48px 20px 32px;
+      font-size: 13px;
+    }
+    .bds-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .bds-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.2fr 1.2fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 900px) {
+      .bds-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .bds-footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bds-footer-col h4 {
+      color: #111820;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+    .bds-footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .bds-footer-col ul li {
+      margin-bottom: 9px;
+    }
+    .bds-footer-col ul li a {
+      color: #4b5563;
+      text-decoration: none;
+      transition: color .15s ease;
+    }
+    .bds-footer-col ul li a:hover {
+      color: var(--bds-gold);
+    }
+    .bds-footer-bottom {
+      border-top: 1px solid #f0f0f0;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    /* Modal for Reader */
+    .bds-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(17, 24, 32, 0.75);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(3px);
+    }
+    .bds-modal-box {
+      background: #ffffff;
+      border-radius: 8px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      position: relative;
+    }
+    .bds-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: #475569;
+    }
+    .bds-modal-content {
+      padding: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. MAIN SITE HEADER -->
+  <header class="site-header" role="banner">
+    <a class="brand" href="index.html" aria-label="Asteria Property - Trang chủ">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">ASTERIA<span>PROPERTY</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Điều hướng chính">
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=ban">Nhà đất bán</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=ban-can-ho-chung-cu">Bán căn hộ chung cư</a>
+          <a href="category.html?cat=ban-chung-cu-mini-can-ho-dich-vu">Bán chung cư mini, căn hộ dịch vụ</a>
+          <a href="category.html?cat=ban-nha-rieng">Bán nhà riêng</a>
+          <a href="category.html?cat=ban-nha-biet-thu-lien-ke">Bán nhà biệt thự, liền kề</a>
+          <a href="category.html?cat=ban-nha-mat-pho">Bán nhà mặt phố</a>
+          <a href="category.html?cat=ban-shophouse-nha-pho-thuong-mai">Bán shophouse, nhà phố thương mại</a>
+          <a href="category.html?cat=ban-dat-nen-du-an">Bán đất nền dự án</a>
+          <a href="category.html?cat=ban-dat">Bán đất</a>
+          <a href="category.html?cat=ban-trang-trai-khu-nghi-duong">Bán trang trại, khu nghỉ dưỡng</a>
+          <a href="category.html?cat=ban-condotel">Bán condotel</a>
+          <a href="category.html?cat=ban-kho-nha-xuong">Bán kho, nhà xưởng</a>
+          <a href="category.html?cat=ban-loai-bat-dong-san-khac">Bán loại bất động sản khác</a>
+        </div>
+      </div>
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=thue">Nhà đất cho thuê</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=cho-thue-can-ho-chung-cu">Cho thuê căn hộ chung cư</a>
+          <a href="category.html?cat=cho-thue-nha-rieng">Cho thuê nhà riêng</a>
+          <a href="category.html?cat=cho-thue-nha-biet-thu-lien-ke">Cho thuê nhà biệt thự, liền kề</a>
+          <a href="category.html?cat=cho-thue-nha-mat-pho">Cho thuê nhà mặt phố</a>
+          <a href="category.html?cat=cho-thue-shophouse-nha-pho-thuong-mai">Cho thuê shophouse, nhà phố thương mại</a>
+          <a href="category.html?cat=cho-thue-van-phong">Cho thuê văn phòng</a>
+        </div>
+      </div>
+      <div class="nav-item-dropdown">
+        <a href="category.html?group=du-an">Dự án</a>
+        <div class="dropdown-menu">
+          <a href="category.html?cat=du-an-f1">Dự án F1 mở bán</a>
+          <a href="category.html?cat=can-ho-hang-sang">Căn hộ hạng sang</a>
+          <a href="category.html?cat=biet-thu-compound">Biệt thự & Compound</a>
+          <a href="category.html?cat=gio-hang-doc-quyen">Giỏ hàng độc quyền</a>
+        </div>
+      </div>
+      <a href="news.html">Tin tức</a>
+      <a href="wiki.html">Wiki BDS</a>
+      <!-- PHÂN TÍCH ĐÁNH GIÁ ACTIVE -->
+      <a href="analysis.html" class="active nav-link-active">Phân tích đánh giá</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="action-text-link" href="index.html#contact">Đăng nhập</a>
+      <span class="header-auth-sep" aria-hidden="true"></span>
+      <a class="action-text-link" href="index.html#contact">Đăng ký</a>
+      <a class="header-cta-btn" href="index.html#group-consignment">Đăng tin</a>
+    </div>
+  </header>
+
+  <!-- 2. DARK SUB-NAV STRIP (Batdongsan.com.vn Phân tích đánh giá Signature) -->
+  <div class="bds-subnav-strip">
+    <div class="bds-subnav-inner">
+      <a class="bds-subnav-link active" href="analysis.html">Phân tích đánh giá</a>
+      <a class="bds-subnav-link" href="#cm-bieu-do">Biểu đồ giá</a>
+      <a class="bds-subnav-link" href="#cm-video">Video đánh giá</a>
+      <a class="bds-subnav-link" href="#cm-bao-cao">Báo cáo thị trường</a>
+      <a class="bds-subnav-link" href="#cm-goc-nhin">Góc nhìn chuyên gia</a>
+      <a class="bds-subnav-link" href="#cm-interactive">Interaktive Story</a>
+    </div>
+  </div>
+
+  <!-- 3. BREADCRUMB & SEARCH GUIDE BAR -->
+  <div class="bds-breadcrumb-bar">
+    <div class="bds-bc-left">
+      <a href="index.html" aria-label="Trang chủ">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      </a>
+      <span>&gt;</span>
+      <span style="color:#2c2c2c; font-weight:500;">Phân tích đánh giá</span>
+    </div>
+    <a class="bds-bc-guide" href="javascript:void(0)" onclick="alert('Nhập từ khóa hoặc bấm vào các Chuyên mục bên dưới để lọc báo cáo phân tích theo nhu cầu.')">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Hướng dẫn tìm kiếm
+    </a>
+  </div>
+
+  <!-- 4. PAGE TITLE & DESCRIPTION -->
+  <div class="bds-page-header">
+    <h1 class="bds-page-title">Phân tích đánh giá</h1>
+    <p class="bds-page-desc">Thông tin đa dạng và chuyên sâu với những phân tích, đánh giá về thị trường BĐS dựa trên dữ liệu lớn, khảo sát thực tế và chia sẻ kiến thức của các chuyên gia.</p>
+  </div>
+
+  <!-- 5. MAIN CONTENT WRAPPER -->
+  <main class="bds-main-wrap">
+
+    <!-- TOP FEATURED 2-COLUMN HERO -->
+    <div class="bds-hero-grid">
+      <!-- Left Big Card -->
+      <article class="bds-hero-primary" onclick="openAnalysisModal('ana-1')">
+        <img src="assets/vn-apt-exterior.jpg" alt="Điểm Danh Động Lực Tăng Trưởng Thị Trường BĐS" loading="eager">
+        <div class="bds-hero-primary-info">
+          <div class="bds-hero-primary-meta">05/12/2026 08:01 • Góc nhìn chuyên gia</div>
+          <h2 class="bds-hero-primary-title">"Điểm Danh" Động Lực Tăng Trưởng Của Thị Trường Bất Động Sản Việt Nam Trong Năm 2026</h2>
+          <p class="bds-hero-primary-desc">Năm 2026, thị trường bất động sản Việt Nam được dự báo bước vào giai đoạn hồi phục với những tăng trưởng nhất định. Động lực của chu kỳ hồi phục mới không nằm ở một yếu tố đơn lẻ mà hình thành từ sự hội tụ của chuyển biến chính sách, hạ tầng, cung - cầu và dòng vốn.</p>
+        </div>
+      </article>
+
+      <!-- Right 3 Stacked Articles -->
+      <div class="bds-hero-side-list">
+        <article class="bds-hero-side-item" onclick="openAnalysisModal('ana-2')">
+          <div class="bds-hero-side-meta">28/11/2026 08:48 • Góc nhìn chuyên gia</div>
+          <h3 class="bds-hero-side-title">Sau Sáp Nhập, Đô Thị Vệ Tinh Nào Của TP.HCM Tăng Tốc Trên Thị Trường Bất Động Sản?</h3>
+        </article>
+
+        <article class="bds-hero-side-item" onclick="openAnalysisModal('ana-3')">
+          <div class="bds-hero-side-meta">27/11/2026 10:09 • Góc nhìn chuyên gia</div>
+          <h3 class="bds-hero-side-title">"Bất Động Sản TP.HCM Sau Sáp Nhập: Sự Hình Thành Của Mô Hình Đa Trung Tâm"</h3>
+        </article>
+
+        <article class="bds-hero-side-item" onclick="openAnalysisModal('ana-4')">
+          <div class="bds-hero-side-meta">20/11/2026 11:05 • Góc nhìn chuyên gia</div>
+          <h3 class="bds-hero-side-title">Thị Trường Bất Động Sản Việt Nam: Những Giải Pháp Phát Triển Bền Vững & An Toàn Pháp Lý 2026</h3>
+        </article>
+      </div>
+    </div>
+
+    <!-- 6. CHUYÊN MỤC (4 CIRCULAR ICONS matching phan_tich_ref.png) -->
+    <section class="bds-chuyen-muc-sec">
+      <h2 class="bds-sec-heading" style="text-align:center;">Chuyên mục</h2>
+      <div class="bds-cm-grid-4">
+        <!-- Biểu đồ giá -->
+        <a class="bds-cm-item" href="javascript:void(0)" onclick="filterAnalysisByCat('Báo cáo thị trường')">
+          <div class="bds-cm-icon">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="6" r="1.5"/></svg>
+          </div>
+          <span class="bds-cm-title">Biểu đồ giá</span>
+        </a>
+
+        <!-- Video đánh giá -->
+        <a class="bds-cm-item" href="javascript:void(0)" onclick="filterAnalysisByCat('Đánh giá dự án')">
+          <div class="bds-cm-icon">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M10 9l6 3-6 3V9z"/></svg>
+          </div>
+          <span class="bds-cm-title">Video đánh giá</span>
+        </a>
+
+        <!-- Báo cáo thị trường -->
+        <a class="bds-cm-item" href="javascript:void(0)" onclick="filterAnalysisByCat('Báo cáo thị trường')">
+          <div class="bds-cm-icon">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+          </div>
+          <span class="bds-cm-title">Báo cáo thị trường</span>
+        </a>
+
+        <!-- Góc nhìn chuyên gia -->
+        <a class="bds-cm-item" href="javascript:void(0)" onclick="filterAnalysisByCat('Chiến lược dòng tiền')">
+          <div class="bds-cm-icon">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/><circle cx="16" cy="6" r="3"/></svg>
+          </div>
+          <span class="bds-cm-title">Góc nhìn chuyên gia</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. CONTENT SPLIT: CẨM NANG PHÂN TÍCH ĐÁNH GIÁ MỚI NHẤT (68%) & SIDEBAR (32%) -->
+    <div class="bds-content-split">
+      
+      <!-- Left Stream -->
+      <section>
+        <h2 class="bds-sec-heading" id="analysis-stream-heading">Cẩm nang Phân tích đánh giá mới nhất</h2>
+        
+        <div id="analysis-stream-list">
+          <!-- Dynamically populated from JS -->
+        </div>
+
+        <div class="bds-loadmore-wrap">
+          <button class="bds-loadmore-btn" onclick="alert('Đã tải thêm các bài viết phân tích đánh giá mới nhất.')">Xem thêm</button>
+        </div>
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside>
+        
+        <!-- Widget 1: Bài viết được xem nhiều nhất -->
+        <div class="bds-sidebar-box">
+          <h3 class="bds-sidebar-title">Bài viết được xem nhiều nhất</h3>
+          <div class="bds-rank-list">
+            <div class="bds-rank-item" onclick="openAnalysisModal('ana-1')">
+              <span class="bds-rank-num">1</span>
+              <p class="bds-rank-title">Thị Trường BĐS Sẽ Bật Tăng Thời Gian Tới Nhờ Sức Hút Vành Đai 3?</p>
+            </div>
+
+            <div class="bds-rank-item" onclick="openAnalysisModal('ana-2')">
+              <span class="bds-rank-num">2</span>
+              <p class="bds-rank-title">Sếp Batdongsan.com.vn: Cần 4-6 Quý Để Thị Trường BĐS "Đảo Chiều" Thực Chất</p>
+            </div>
+
+            <div class="bds-rank-item" onclick="openAnalysisModal('ana-3')">
+              <span class="bds-rank-num">3</span>
+              <p class="bds-rank-title">Bức Tranh Sáng Màu Cho Thị Trường Bất Động Sản Quý 4/2026</p>
+            </div>
+
+            <div class="bds-rank-item" onclick="openAnalysisModal('ana-4')">
+              <span class="bds-rank-num">4</span>
+              <p class="bds-rank-title">Chuyên Gia Nhận Định Kịch Bản Thị Trường Bất Động Sản 2026-2027</p>
+            </div>
+
+            <div class="bds-rank-item" onclick="openAnalysisModal('ana-6')">
+              <span class="bds-rank-num">5</span>
+              <p class="bds-rank-title">Chuyên Gia Lý Giải Vì Sao Năm 2026 Nên Ưu Tiên Mua Nhà Để Ở Thay Vì Đầu Cơ</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget 2: Thị trường BĐS tại các tỉnh / thành sôi động nhất -->
+        <div class="bds-sidebar-box">
+          <h3 class="bds-sidebar-title">Thị trường BĐS tại các tỉnh / thành sôi động nhất</h3>
+          <div class="bds-city-cards-grid">
+            <div class="bds-city-card" onclick="location.href='category.html?city=hanoi'">
+              <img src="assets/apt-1.jpg" alt="Hà Nội">
+              <div class="bds-city-card-overlay">Hà Nội</div>
+            </div>
+            <div class="bds-city-card" onclick="location.href='category.html?city=hcmc'">
+              <img src="assets/cat-apartment.jpg" alt="Hồ Chí Minh">
+              <div class="bds-city-card-overlay">Hồ Chí Minh</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget 3: Thị trường BĐS tại 10 tỉnh / thành phố lớn -->
+        <div class="bds-sidebar-box">
+          <h3 class="bds-sidebar-title">Thị trường BĐS tại 10 tỉnh / thành phố lớn</h3>
+          <div class="bds-prov-list">
+            <div class="bds-prov-item" onclick="location.href='category.html'">
+              <img class="bds-prov-thumb" src="assets/resort-1.jpg" alt="Bà Rịa - Vũng Tàu">
+              <span class="bds-prov-name">Bà Rịa - Vũng Tàu</span>
+            </div>
+            <div class="bds-prov-item" onclick="location.href='category.html'">
+              <img class="bds-prov-thumb" src="assets/off-1.jpg" alt="Bình Dương">
+              <span class="bds-prov-name">Bình Dương</span>
+            </div>
+            <div class="bds-prov-item" onclick="location.href='category.html'">
+              <img class="bds-prov-thumb" src="assets/vn-condotel.jpg" alt="Đà Nẵng">
+              <span class="bds-prov-name">Đà Nẵng</span>
+            </div>
+            <div class="bds-prov-item" onclick="location.href='category.html'">
+              <img class="bds-prov-thumb" src="assets/land-1.jpg" alt="Đồng Nai">
+              <span class="bds-prov-name">Đồng Nai</span>
+            </div>
+            <div class="bds-prov-item" onclick="location.href='category.html'">
+              <img class="bds-prov-thumb" src="assets/wh-1.jpg" alt="Hải Phòng">
+              <span class="bds-prov-name">Hải Phòng</span>
+            </div>
+            <div class="bds-prov-item" onclick="location.href='category.html'">
+              <img class="bds-prov-thumb" src="assets/vn-farmstay.jpg" alt="Hưng Yên">
+              <span class="bds-prov-name">Hưng Yên</span>
+            </div>
+            <div class="bds-prov-item" onclick="location.href='category.html'">
+              <img class="bds-prov-thumb" src="assets/resort-2.jpg" alt="Khánh Hòa">
+              <span class="bds-prov-name">Khánh Hòa</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- MODAL FOR READING DETAIL -->
+  <div class="bds-modal-overlay" id="bds-modal">
+    <div class="bds-modal-box">
+      <button class="bds-modal-close" id="bds-modal-close-btn" aria-label="Đóng">&times;</button>
+      <div class="bds-modal-content" id="bds-modal-body">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MEGA FOOTER (Standardized Clean White) -->
+  <div class="bds-mega-footer" role="contentinfo">
+    <div class="bds-footer-inner">
+      <div class="bds-footer-grid">
+        <div class="bds-footer-col">
+          <h4>Chủ đề nổi bật</h4>
+          <ul>
+            <li><a href="news.html">Tin tức bất động sản</a></li>
+            <li><a href="wiki.html">Cẩm nang mua bán BĐS</a></li>
+            <li><a href="analysis.html">Phân tích đánh giá</a></li>
+            <li><a href="category.html?group=ban">Mua bán bất động sản</a></li>
+            <li><a href="category.html?group=thue">Thuê bất động sản</a></li>
+          </ul>
+        </div>
+        <div class="bds-footer-col">
+          <h4>Bất động sản bán / cho thuê tại Hà Nội</h4>
+          <ul>
+            <li><a href="category.html?cat=ban-can-ho-chung-cu">Cho thuê căn hộ chung cư Hà Nội</a></li>
+            <li><a href="category.html?cat=ban-nha-rieng">Cho thuê nhà riêng Hà Nội</a></li>
+            <li><a href="category.html?cat=ban-nha-biet-thu-lien-ke">Cho thuê biệt thự Hà Nội</a></li>
+            <li><a href="category.html?cat=ban-nha-mat-pho">Cho thuê nhà mặt phố Hà Nội</a></li>
+          </ul>
+        </div>
+        <div class="bds-footer-col">
+          <h4>Bất động sản bán / cho thuê tại Hồ Chí Minh</h4>
+          <ul>
+            <li><a href="category.html?cat=ban-can-ho-chung-cu">Cho thuê căn hộ chung cư TP.HCM</a></li>
+            <li><a href="category.html?cat=ban-nha-rieng">Cho thuê nhà riêng TP.HCM</a></li>
+            <li><a href="category.html?cat=ban-nha-biet-thu-lien-ke">Cho thuê biệt thự TP.HCM</a></li>
+            <li><a href="category.html?cat=ban-nha-mat-pho">Cho thuê văn phòng TP.HCM</a></li>
+          </ul>
+        </div>
+        <div class="bds-footer-col">
+          <h4>Dự án nổi bật tại</h4>
+          <ul>
+            <li><a href="category.html?cat=du-an-f1">The River Thủ Thiêm</a></li>
+            <li><a href="category.html?cat=du-an-f1">Empire City</a></li>
+            <li><a href="category.html?cat=du-an-f1">Vinhomes Grand Park</a></li>
+            <li><a href="category.html?cat=du-an-f1">Solina Wyndham</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bds-footer-bottom">
+        <div>Bản quyền © 2026 Asteria Property & Batdongsan.com.vn. All rights reserved.</div>
+        <div>Hội đồng Nghiên cứu Thị trường & Thẩm định Giá Asteria</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="analysis-data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAnalysisStream(window.ASTERIA_ANALYSIS_DATA || []);
+
+      // Modal Controls
+      const modal = document.getElementById('bds-modal');
+      const closeBtn = document.getElementById('bds-modal-close-btn');
+      if (closeBtn && modal) {
+        closeBtn.onclick = () => { modal.style.display = 'none'; };
+        modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+      }
+    });
+
+    function renderAnalysisStream(data) {
+      const streamEl = document.getElementById('analysis-stream-list');
+      if (!streamEl) return;
+
+      const tagMap = {
+        'ana-1': ['Bất động sản khu công nghiệp', 'Hạ tầng Vành đai 3', 'Thị trường TP.HCM'],
+        'ana-2': ['Căn hộ chung cư cao cấp', 'Bán đảo Thủ Thiêm', 'Dòng tiền cho thuê'],
+        'ana-3': ['Thị trường BĐS Việt Nam 2026', 'Shophouse khối đế', 'Biệt thự compound'],
+        'ana-4': ['Luật Đất đai 2024', 'An toàn pháp lý', 'Bảo lãnh ngân hàng'],
+        'ana-5': ['Condotel nghỉ dưỡng', 'Wyndham', 'Suất sinh lời ròng'],
+        'ana-6': ['Giá chung cư Hà Nội', 'Tái cân bằng giá', 'Vùng giá an toàn']
+      };
+
+      streamEl.innerHTML = data.map(item => {
+        const tags = tagMap[item.id] || ['Phân tích BĐS', 'Thị trường 2026'];
+        const authorName = item.author ? item.author.split('—')[0].trim() : 'Chuyên gia Asteria';
+        return `
+          <article class="bds-stream-item" onclick="openAnalysisModal('${item.id}')">
+            <div class="bds-thumb-wrap">
+              <img src="${item.image}" alt="${item.title}" loading="lazy">
+              <span class="bds-thumb-badge">GÓC NHÌN CHUYÊN GIA</span>
+            </div>
+            <div class="bds-stream-content">
+              <div class="bds-stream-meta">${item.publishedAt} • ${authorName}</div>
+              <h3 class="bds-stream-title">${item.title}</h3>
+              <p class="bds-stream-desc">${item.summary}</p>
+              <div class="bds-stream-tags">
+                ${tags.map(t => `<span class="bds-tag-pill">${t}</span>`).join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.filterAnalysisByCat = function(category) {
+      const allData = window.ASTERIA_ANALYSIS_DATA || [];
+      const filtered = allData.filter(x => x.category.toLowerCase().includes(category.toLowerCase()));
+      renderAnalysisStream(filtered.length ? filtered : allData);
+
+      const heading = document.getElementById('analysis-stream-heading');
+      if (heading) {
+        heading.textContent = 'Phân tích: ' + category;
+        heading.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    window.openAnalysisModal = function(id) {
+      const data = window.ASTERIA_ANALYSIS_DATA || [];
+      const item = data.find(x => x.id === id);
+      if (!item) return;
+
+      const modal = document.getElementById('bds-modal');
+      const body = document.getElementById('bds-modal-body');
+      if (!modal || !body) return;
+
+      body.innerHTML = `
+        <span style="font-size:12px; font-weight:700; color:#e03c31; text-transform:uppercase;">${item.category} • ${item.publishedAt}</span>
+        <h2 style="font-size:22px; font-weight:700; color:#2c2c2c; margin:6px 0 14px; line-height:1.4;">${item.title}</h2>
+        
+        <div style="background:#fdf6f0; border-left:4px solid #e03c31; padding:12px 16px; margin-bottom:20px; font-size:14px; color:#4b5563;">
+          <strong>Nhận định chuyên gia:</strong> ${item.summary}
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:12px; margin-bottom:20px; text-align:center;">
+          <div><div style="font-size:11px; color:#64748b;">Hấp thụ</div><strong style="font-size:14px; color:#1e293b;">${item.metrics.absorption || '88%'}</strong></div>
+          <div><div style="font-size:11px; color:#64748b;">Tăng giá YoY</div><strong style="font-size:14px; color:#10b981;">${item.metrics.priceGrowth || '+8.4%'}</strong></div>
+          <div><div style="font-size:11px; color:#64748b;">Suất cho thuê</div><strong style="font-size:14px; color:#b39264;">${item.metrics.rentalYield || '5.8%'}</strong></div>
+          <div><div style="font-size:11px; color:#64748b;">An toàn pháp lý</div><strong style="font-size:14px; color:#1e293b;">${item.metrics.legalScore || '10/10'}</strong></div>
+        </div>
+
+        <img src="${item.image}" alt="${item.title}" style="width:100%; height:260px; object-fit:cover; border-radius:4px; margin-bottom:20px;">
+
+        <div style="font-size:14.5px; line-height:1.75; color:#334155; margin-bottom:24px;">
+          ${(item.content || []).map(p => `<p style="margin-bottom:14px;">${p}</p>`).join('')}
+        </div>
+
+        ${item.swot ? `
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:16px; margin-bottom:20px;">
+            <h4 style="font-size:14.5px; font-weight:700; color:#1e293b; margin:0 0 10px;">Đánh Giá Ma Trận SWOT & Khuyến Nghị</h4>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:13px; line-height:1.5;">
+              <div><strong style="color:#059669;">Điểm mạnh:</strong> ${item.swot.strengths}</div>
+              <div><strong style="color:#dc2626;">Điểm yếu:</strong> ${item.swot.weaknesses}</div>
+              <div><strong style="color:#2563eb;">Cơ hội:</strong> ${item.swot.opportunities}</div>
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="background:#111820; color:#ffffff; padding:12px 18px; border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span style="font-size:11px; color:#94a3b8; text-transform:uppercase;">Kết luận:</span>
+            <strong style="font-size:13px; color:#fbbf24; margin-left:6px;">${item.recommendation || 'KHUYẾN NGHỊ MUA TÍCH LŨY'}</strong>
+          </div>
+          <button onclick="document.getElementById('bds-modal').style.display='none'" style="background:#b39264; color:#ffffff; border:none; padding:6px 16px; border-radius:4px; font-weight:600; cursor:pointer;">
+            Đóng
+          </button>
+        </div>
+      `;
+
+      modal.style.display = 'flex';
+    };
+  </script>
+</body>
+</html>

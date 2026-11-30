@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="100%" height="100%">
+  <defs>
+    <pattern id="grid-sh" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow-sh" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="650" fill="#ffffff"/>
+  <rect width="1000" height="650" fill="url(#grid-sh)"/>
+
+  <!-- Compass -->
+  <g transform="translate(930, 60)">
+    <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polygon points="0,-18 5,0 0,-4" fill="#8e1d24"/>
+    <polygon points="0,-18 -5,0 0,-4" fill="#b91c1c"/>
+    <polygon points="0,18 5,0 0,4" fill="#64748b"/>
+    <polygon points="0,18 -5,0 0,4" fill="#94a3b8"/>
+    <text x="0" y="-22" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" fill="#8e1d24" text-anchor="middle">B</text>
+    <text x="0" y="32" font-family="system-ui, sans-serif" font-size="9" font-weight="bold" fill="#64748b" text-anchor="middle">MẶT TIỀN</text>
+  </g>
+
+  <!-- Title Block -->
+  <g transform="translate(680, 520)" filter="url(#shadow-sh)">
+    <rect width="280" height="105" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="280" height="26" rx="6" fill="#0f172a"/>
+    <rect y="20" width="280" height="6" fill="#0f172a"/>
+    <text x="140" y="17" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">SHOPHOUSE &amp; TOWNHOUSE COLLECTION</text>
+    <text x="14" y="44" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f172a">MẶT BẰNG SHOPHOUSE THƯƠNG MẠI</text>
+    <text x="14" y="60" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Diện tích đất: <tspan font-weight="700" fill="#0f172a">140.0 m² (7m x 20m)</tspan></text>
+    <text x="14" y="75" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Tổng diện tích sàn: <tspan font-weight="700" fill="#0f172a">520.0 m² (5 Tầng + Thang máy)</tspan></text>
+    <text x="14" y="90" font-family="system-ui, sans-serif" font-size="10" fill="#475569">Mặt tiền thương mại: <tspan font-weight="700" fill="#8e1d24">Đại lộ 24m–30m</tspan></text>
+    <line x1="14" y1="98" x2="266" y2="98" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="14" y="112" font-family="system-ui, sans-serif" font-size="8.5" fill="#94a3b8">Bản vẽ kiến trúc kỹ thuật Asteria Commercial Portfolio</text>
+  </g>
+
+  <!-- Commercial Street Frontage (Top) -->
+  <rect x="70" y="70" width="600" height="60" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="370" y="105" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">VỈA HÈ THƯƠNG MẠI RỘNG 6M &amp; ĐẠI LỘ KINH DOANH SẦM UẤT</text>
+
+  <!-- Ground Floor Commercial Plan -->
+  <rect x="70" y="140" width="600" height="440" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+
+  <!-- Glass Storefront & Showroom Area -->
+  <rect x="80" y="150" width="370" height="260" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="80" y1="150" x2="450" y2="150" stroke="#0284c7" stroke-width="4"/> <!-- Full-height glass display -->
+  <text x="265" y="270" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">SHOWROOM &amp; KHÔNG GIAN BÁN LẺ CAO CẤP</text>
+  <text x="265" y="292" font-family="system-ui, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">95 m² · Mặt bằng thông suốt không vướng cột · Trần cao 4.5m</text>
+
+  <!-- Vertical Core: Elevator & Emergency Staircase -->
+  <rect x="460" y="150" width="100" height="150" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+  <text x="510" y="215" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">THANG MÁY</text>
+  <text x="510" y="230" font-family="system-ui, sans-serif" font-size="9" fill="#475569" text-anchor="middle">KÍNH 630KG</text>
+  <rect x="570" y="150" width="90" height="150" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="615" y="225" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">THANG BỘ</text>
+
+  <!-- Office / Reception / VIP Lounge -->
+  <rect x="80" y="420" width="370" height="150" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="265" y="490" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">PHÒNG LÀM VIỆC ĐIỀU HÀNH &amp; PHÒNG TIẾP KHÁCH VIP</text>
+  <text x="265" y="510" font-family="system-ui, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">45 m² · Cách âm chuyên nghiệp</text>
+
+  <!-- Back Garden / Rear Loading -->
+  <rect x="460" y="310" width="200" height="260" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="560" y="430" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#16a34a" text-anchor="middle">SÂN SAU &amp; GIẾNG TRỜI</text>
+  <text x="560" y="450" font-family="system-ui, sans-serif" font-size="9" fill="#15803d" text-anchor="middle">Hút gió đối lưu tự nhiên</text>
+</svg>
