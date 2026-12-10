@@ -946,8 +946,9 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="catalog-data.js?v=80"></script>
+  <script src="catalog-api.js?v=1"></script>
   <script>
-    (function () {
+    (window.ASTERIA_CATALOG_READY || Promise.resolve()).then(function () {
       const params = new URLSearchParams(window.location.search);
       const catSlug = params.get('cat');
       const groupSlug = params.get('group');
@@ -1294,7 +1295,7 @@
       }
 
       render();
-    })();
+    });
   </script>
 </body>
 </html>

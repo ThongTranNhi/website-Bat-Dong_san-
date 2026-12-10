@@ -11,6 +11,7 @@
     "start": "nest start",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
+    "seed:website-catalog": "node dist/scripts/seed-website-catalog.js",
     "lint": "prisma generate && oxlint --type-aware src/ test/",
     "typecheck": "prisma generate && tsc --noEmit -p tsconfig.json",
     "test": "prisma generate && vitest run",

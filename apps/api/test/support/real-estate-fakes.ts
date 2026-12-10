@@ -360,7 +360,20 @@ export class InMemoryPublicListingsQuery extends PublicListingsQuery {
       frontage: revision.frontage,
       direction: revision.direction,
       legalStatus: revision.legalStatus ?? 'OTHER',
-      category: { slug: category.slug, name: category.name },
+      category: {
+        slug: category.slug,
+        name: category.name,
+        group: category.group,
+      },
+      code: null,
+      badge: null,
+      isVerified: false,
+      projectName: null,
+      highlights: null,
+      legalNote: null,
+      photoUrls: [],
+      map: null,
+      advisor: null,
       locations: this.store
         .locationChain(revision.locationId)
         .map(({ level, slug, name }) => ({ level, slug, name })),
@@ -383,6 +396,8 @@ export class InMemoryPublicListingsQuery extends PublicListingsQuery {
     const price = record.priceAmount;
     return (
       (!filter.categorySlug || record.category.slug === filter.categorySlug) &&
+      (!filter.categoryGroup ||
+        record.category.group === filter.categoryGroup) &&
       (!filter.locationId || chainIds.includes(filter.locationId)) &&
       (!filter.transactionType ||
         record.transactionType === filter.transactionType) &&

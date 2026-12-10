@@ -405,10 +405,19 @@ model Listing {
   publishedAt               DateTime?       @map("published_at") @db.Timestamptz(3)
   rejectedAt                DateTime?       @map("rejected_at") @db.Timestamptz(3)
   archivedAt                DateTime?       @map("archived_at") @db.Timestamptz(3)
+  /// Mã hiển thị cho khách (ví dụ AST-BAN-101). Không bắt buộc duy nhất: website hiện dùng lại mã giữa các danh mục.
+  code                      String?         @db.VarChar(30)
+  /// Nhãn marketing do doanh nghiệp gắn (VIP KIM CƯƠNG, ĐỘC QUYỀN...).
+  badge                     String?         @db.VarChar(40)
+  /// Doanh nghiệp đã xác thực thực tế.
+  isVerified                Boolean         @default(false) @map("is_verified")
+  /// Chuyên viên phụ trách hiển thị trên tin (nhân viên doanh nghiệp, không phải chủ nhà).
+  advisorId                 String?         @map("advisor_id") @db.Uuid
   createdAt                 DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt                 DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   property                Property          @relation(fields: [propertyId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "listings_property_id_fkey")
+  advisor                 Advisor?          @relation(fields: [advisorId], references: [id], onDelete: SetNull, onUpdate: Cascade, map: "listings_advisor_id_fkey")
   member                  User              @relation(fields: [memberId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "listings_member_id_fkey")
   currentApprovedRevision ListingRevision?  @relation("ListingApprovedRevision", fields: [currentApprovedRevisionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "listings_current_approved_revision_id_fkey")
   revisions               ListingRevision[] @relation("ListingRevisions")
@@ -417,6 +426,7 @@ model Listing {
   @@index([memberId, status], map: "listings_member_id_status_idx")
   @@index([status, publishedAt], map: "listings_status_published_at_idx")
   @@index([propertyId], map: "listings_property_id_idx")
+  @@index([advisorId], map: "listings_advisor_id_idx")
   @@map("listings")
 }
 
@@ -444,6 +454,17 @@ model ListingRevision {
   frontage      Decimal?     @db.Decimal(8, 2)
   direction     Direction?
   legalStatus   LegalStatus? @map("legal_status")
+  /// Tên dự án / khu dân cư hiển thị công khai.
+  projectName   String?      @map("project_name") @db.VarChar(150)
+  /// Điểm nổi bật ngắn (ví dụ "3 PN · 2 WC").
+  highlights    String?      @db.VarChar(150)
+  /// Mô tả pháp lý hiển thị công khai.
+  legalNote     String?      @map("legal_note") @db.VarChar(255)
+  /// Ảnh theo thứ tự hiển thị; phần tử đầu là ảnh đại diện. Đường dẫn tương đối của website hoặc URL https.
+  photoUrls     String[]     @default([]) @map("photo_urls") @db.VarChar(500)
+  /// Tọa độ công khai đã làm lệch cho bản đồ (khác latitude/longitude nội bộ).
+  mapLatitude   Decimal?     @map("map_latitude") @db.Decimal(9, 6)
+  mapLongitude  Decimal?     @map("map_longitude") @db.Decimal(9, 6)
 
   // Nội dung nội bộ (chỉ thành viên sở hữu và nhân viên kiểm duyệt thấy)
   fullAddress  String?  @map("full_address") @db.VarChar(500)
@@ -563,4 +584,24 @@ model Lead {
   @@index([contactId, createdAt], map: "leads_contact_id_created_at_idx")
   @@index([listingId], map: "leads_listing_id_idx")
   @@map("leads")
+}
+
+/// Chuyên viên tư vấn hiển thị công khai trên tin đăng. Số điện thoại là số công việc của nhân viên doanh nghiệp.
+model Advisor {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Mã ổn định để nhập dữ liệu và tham chiếu (ví dụ dang-tuan-anh).
+  code      String   @unique(map: "advisors_code_key") @db.VarChar(60)
+  name      String   @db.VarChar(100)
+  /// Số điện thoại công việc, giữ định dạng hiển thị (ví dụ "0901 234 567").
+  phone     String   @db.VarChar(20)
+  title     String?  @db.VarChar(100)
+  avatarUrl String?  @map("avatar_url") @db.VarChar(500)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  listings Listing[]
+
+  @@map("advisors")
 }
