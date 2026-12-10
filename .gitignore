@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets (only .env.example is committed)
+.env
+.env.*
+!.env.example
+apps/api/certs/
+
+# Generated code & build output
+apps/api/src/generated/
+apps/*/dist/
+packages/*/dist/
+*.tsbuildinfo
+.turbo/
+coverage/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
