@@ -4,6 +4,7 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { APP_CONFIG } from './config/app-config.token.js';
 import type { AppConfig } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
+import { CrmModule } from './modules/crm/crm.module.js';
 import { IdentityModule } from './modules/identity/identity.module.js';
 import { HealthModule } from './modules/platform/health/health.module.js';
 import { RealEstateModule } from './modules/real-estate/real-estate.module.js';
@@ -17,7 +18,7 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DatabaseModule, HealthModule, IdentityModule, RealEstateModule],
+      imports: [DatabaseModule, HealthModule, IdentityModule, RealEstateModule, CrmModule],
       providers: [
         { provide: APP_CONFIG, useValue: config },
         { provide: APP_FILTER, useClass: AllExceptionsFilter },

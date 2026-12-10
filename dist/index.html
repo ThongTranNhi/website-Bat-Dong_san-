@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=66">
-  <script src="app.js?v=62" defer></script>
+  <link rel="stylesheet" href="styles.css?v=67">
+  <script src="app.js?v=63" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -2076,6 +2076,8 @@
                 <button type="submit" class="btn-lead-submit">NHẬN TÀI LIỆU</button>
               </div>
             </div>
+            <label class="lead-consent lead-consent--light"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Asteria liên hệ tư vấn và lưu thông tin theo chính sách bảo mật.</span></label>
+            <input type="text" name="website" class="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="lead-banner-privacy">*Cam kết bảo mật thông tin riêng tư chuẩn Private Client</p>
             <p class="lead-banner-status" role="status" aria-live="polite"></p>
           </form>
@@ -2708,6 +2710,8 @@
                       <input type="tel" id="pdt-tour-phone" placeholder="Số điện thoại / Zalo" required class="tour-input">
                     </div>
 
+                    <label class="lead-consent"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Asteria liên hệ tư vấn và lưu thông tin theo chính sách bảo mật.</span></label>
+                    <input type="text" name="website" class="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <button type="submit" class="btn-submit-tour">
                       <span>Xác nhận đặt lịch xem nhà</span>
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -2807,6 +2811,8 @@
             <label>Email nhận tài liệu</label>
             <input type="email" id="modal-email" placeholder="email@domain.com" required>
           </div>
+          <label class="lead-consent"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Asteria liên hệ tư vấn và lưu thông tin theo chính sách bảo mật.</span></label>
+          <input type="text" name="website" class="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn-modal-submit">Gửi bảng giá qua Zalo/Email</button>
           <p class="modal-status" role="status"></p>
         </form>

@@ -15,6 +15,8 @@ const DEFAULT_AUTH_RATE_LIMITS = {
   /** register, login, verify-email, resend-verification, forgot-password, reset-password */
   credentials: { ttlMs: 60_000, limit: 10 },
   refresh: { ttlMs: 60_000, limit: 30 },
+  /** Form công khai không cần đăng nhập (yêu cầu tư vấn, đặt lịch xem, nhận bảng giá). */
+  publicForm: { ttlMs: 600_000, limit: 5 },
 };
 
 export interface RateLimit {
@@ -41,7 +43,7 @@ export interface AppConfig {
     emailVerificationTtlMinutes: number;
     passwordResetTtlMinutes: number;
     cookieName: string;
-    rateLimits: { credentials: RateLimit; refresh: RateLimit };
+    rateLimits: { credentials: RateLimit; refresh: RateLimit; publicForm: RateLimit };
   };
 }
 
@@ -130,6 +132,12 @@ function findCrossFieldProblems(env: RawEnv): string[] {
     problems.push(`JWT_ACCESS_SECRET: tối thiểu ${MIN_JWT_SECRET_BYTES} byte`);
   } else if (isProduction && env.JWT_ACCESS_SECRET.includes(PLACEHOLDER_MARKER)) {
     problems.push('JWT_ACCESS_SECRET: vẫn là giá trị mẫu, cần secret ngẫu nhiên');
+  }
+
+  // Swagger công khai toàn bộ danh sách endpoint và schema: không bao giờ bật trên production
+  // (dùng môi trường staging nếu cần tài liệu API trên server).
+  if (isProduction && env.SWAGGER_ENABLED === true) {
+    problems.push('SWAGGER_ENABLED: không được bật ở production');
   }
 
   if (isProduction && !env.CORS_ORIGINS) {

@@ -40,6 +40,7 @@ describe('parseEnv', () => {
         rateLimits: {
           credentials: { ttlMs: 60_000, limit: 10 },
           refresh: { ttlMs: 60_000, limit: 30 },
+          publicForm: { ttlMs: 600_000, limit: 5 },
         },
       },
     });
@@ -63,6 +64,15 @@ describe('parseEnv', () => {
     const config = parseEnv(baseEnv({ NODE_ENV: 'production', CORS_ORIGINS: 'https://app.example.test' }));
     expect(config.swagger.enabled).toBe(false);
     expect(config.cors.origins).toEqual(['https://app.example.test']);
+  });
+
+  it('production: từ chối bật Swagger, development vẫn cho phép', () => {
+    const error = captureError(
+      baseEnv({ NODE_ENV: 'production', CORS_ORIGINS: 'https://app.example.test', SWAGGER_ENABLED: 'true' }),
+    );
+    expect(error.problems).toContain('SWAGGER_ENABLED: không được bật ở production');
+
+    expect(parseEnv(baseEnv({ SWAGGER_ENABLED: 'true' })).swagger.enabled).toBe(true);
   });
 
   it('từ chối origin CORS có đường dẫn hoặc không phải http(s)', () => {

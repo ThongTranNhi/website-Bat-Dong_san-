@@ -9,7 +9,7 @@ import { AuthGuard } from './auth/auth.guard.js';
 import { AuthenticationService } from './auth/authentication.service.js';
 import { LoginService } from './auth/login.service.js';
 import { PermissionsGuard } from './auth/permissions.guard.js';
-import { CREDENTIALS_THROTTLER, REFRESH_THROTTLER } from './auth/rate-limit.js';
+import { CREDENTIALS_THROTTLER, PUBLIC_FORM_THROTTLER, REFRESH_THROTTLER } from './auth/rate-limit.js';
 import { RefreshCookie } from './auth/refresh-cookie.js';
 import { RegistrationService } from './auth/registration.service.js';
 import { RolesGuard } from './auth/roles.guard.js';
@@ -52,6 +52,7 @@ import {
       useFactory: (config: AppConfig) => [
         { name: CREDENTIALS_THROTTLER, ...toThrottler(config.auth.rateLimits.credentials) },
         { name: REFRESH_THROTTLER, ...toThrottler(config.auth.rateLimits.refresh) },
+        { name: PUBLIC_FORM_THROTTLER, ...toThrottler(config.auth.rateLimits.publicForm) },
       ],
     }),
   ],

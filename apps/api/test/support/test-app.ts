@@ -19,7 +19,9 @@ import { ListingsRepository } from '../../src/modules/real-estate/listings/listi
 import { PublicListingsQuery } from '../../src/modules/real-estate/listings/public-listings.query.js';
 import { LocationsRepository } from '../../src/modules/real-estate/locations/locations.repository.js';
 import { ModerationRepository } from '../../src/modules/real-estate/moderation/moderation.repository.js';
+import { LeadsRepository } from '../../src/modules/crm/leads/leads.repository.js';
 import { createTestConfig } from '../test-config.js';
+import { InMemoryLeadsRepository } from './crm-fakes.js';
 import { createIdentityFakes } from './identity-fakes.js';
 import { createRealEstateFakes } from './real-estate-fakes.js';
 
@@ -39,6 +41,7 @@ export async function createTestApp(configOverrides: Partial<AppConfig> = {}) {
   const fakes = createIdentityFakes();
   const realEstate = createRealEstateFakes();
   const databaseHealth = new FakeDatabaseHealth();
+  const leads = new InMemoryLeadsRepository(fakes.clock);
 
   const moduleRef = await Test.createTestingModule({ imports: [AppModule.forRoot(config)] })
     .overrideProvider(DatabaseHealthIndicator)
@@ -69,6 +72,8 @@ export async function createTestApp(configOverrides: Partial<AppConfig> = {}) {
     .useValue(realEstate.publicListings)
     .overrideProvider(ModerationRepository)
     .useValue(realEstate.moderation)
+    .overrideProvider(LeadsRepository)
+    .useValue(leads)
     .compile();
 
   const app: INestApplication = moduleRef.createNestApplication({ logger: false });
@@ -76,7 +81,7 @@ export async function createTestApp(configOverrides: Partial<AppConfig> = {}) {
   await app.listen(0, '127.0.0.1');
   const baseUrl = (await app.getUrl()).replace('[::1]', '127.0.0.1');
 
-  return { app, baseUrl, config, fakes, realEstate, databaseHealth };
+  return { app, baseUrl, config, fakes, realEstate, leads, databaseHealth };
 }
 
 export type TestApp = Awaited<ReturnType<typeof createTestApp>>;
