@@ -8,12 +8,19 @@ export const API_PREFIX = 'api';
 export const SWAGGER_PATH = `${API_PREFIX}/docs`;
 
 /**
+ * Proxy được tin khi TRUST_PROXY=true: chỉ địa chỉ loopback và mạng riêng (Nginx cùng máy, hoặc
+ * container Nginx trong mạng Docker 172.16.0.0/12). Express đi từ phải sang trái trong X-Forwarded-For
+ * và dừng ở địa chỉ công khai đầu tiên, nên khách không giả được IP bằng cách tự gửi header này.
+ */
+export const TRUSTED_PROXY_RANGES = 'loopback, linklocal, uniquelocal';
+
+/**
  * Cấu hình HTTP dùng chung cho `main.ts` và e2e test, để test chạy đúng như ứng dụng thật:
  * prefix /api, version /v1, request ID, CORS, validation và Swagger.
  */
 export function configureApp(app: INestApplication, config: AppConfig): void {
   // Sau Nginx: lấy IP client từ X-Forwarded-For của proxy tin cậy (rate limit, session, audit).
-  if (config.trustProxy) (app as NestExpressApplication).set('trust proxy', 'loopback');
+  if (config.trustProxy) (app as NestExpressApplication).set('trust proxy', TRUSTED_PROXY_RANGES);
   app.use(requestIdMiddleware);
   app.setGlobalPrefix(API_PREFIX);
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });

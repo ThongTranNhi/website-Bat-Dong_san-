@@ -66,6 +66,15 @@ describe('parseEnv', () => {
     expect(config.cors.origins).toEqual(['https://app.example.test']);
   });
 
+  it('production: từ chối bật Swagger, development vẫn cho phép', () => {
+    const error = captureError(
+      baseEnv({ NODE_ENV: 'production', CORS_ORIGINS: 'https://app.example.test', SWAGGER_ENABLED: 'true' }),
+    );
+    expect(error.problems).toContain('SWAGGER_ENABLED: không được bật ở production');
+
+    expect(parseEnv(baseEnv({ SWAGGER_ENABLED: 'true' })).swagger.enabled).toBe(true);
+  });
+
   it('từ chối origin CORS có đường dẫn hoặc không phải http(s)', () => {
     const error = captureError(baseEnv({ CORS_ORIGINS: 'https://app.example.test/path' }));
     expect(error.problems[0]).toMatch(/^CORS_ORIGINS/);

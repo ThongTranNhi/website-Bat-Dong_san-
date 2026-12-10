@@ -134,6 +134,12 @@ function findCrossFieldProblems(env: RawEnv): string[] {
     problems.push('JWT_ACCESS_SECRET: vẫn là giá trị mẫu, cần secret ngẫu nhiên');
   }
 
+  // Swagger công khai toàn bộ danh sách endpoint và schema: không bao giờ bật trên production
+  // (dùng môi trường staging nếu cần tài liệu API trên server).
+  if (isProduction && env.SWAGGER_ENABLED === true) {
+    problems.push('SWAGGER_ENABLED: không được bật ở production');
+  }
+
   if (isProduction && !env.CORS_ORIGINS) {
     problems.push('CORS_ORIGINS: bắt buộc ở production');
   }
