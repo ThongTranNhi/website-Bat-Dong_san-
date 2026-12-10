@@ -1,0 +1,144 @@
+import { join } from 'node:path';
+import { API_APP_ROOT } from './app-paths.js';
+import { EnvValidationError, parseEnv } from './env.js';
+
+const SECRET = 'S3cretPassw0rd';
+const SUPABASE_URL = `postgresql://prisma:${SECRET}@pooler.example.test:5432/postgres?sslmode=require`;
+const JWT_SECRET = 'unit-test-jwt-secret-with-more-than-32-bytes';
+
+/** Bộ biến tối thiểu hợp lệ; từng test ghi đè phần cần kiểm tra. */
+function baseEnv(overrides: Record<string, string | undefined> = {}): Record<string, string | undefined> {
+  return { DATABASE_URL: SUPABASE_URL, JWT_ACCESS_SECRET: JWT_SECRET, ...overrides };
+}
+
+function captureError(source: Record<string, string | undefined>): EnvValidationError {
+  try {
+    parseEnv(source);
+  } catch (error) {
+    if (error instanceof EnvValidationError) return error;
+    throw error;
+  }
+  throw new Error('parseEnv không throw');
+}
+
+describe('parseEnv', () => {
+  it('đọc cấu hình hợp lệ với giá trị mặc định cho môi trường development', () => {
+    const config = parseEnv(baseEnv());
+    expect(config).toEqual({
+      nodeEnv: 'development',
+      port: 4000,
+      trustProxy: false,
+      database: { url: SUPABASE_URL, sslCaPath: undefined },
+      cors: { origins: ['http://localhost:3000', 'http://localhost:5173'] },
+      swagger: { enabled: true },
+      auth: {
+        jwt: { secret: JWT_SECRET, ttlSeconds: 900, issuer: 'real-estate-api', audience: 'real-estate-platform' },
+        refreshTokenTtlDays: 30,
+        emailVerificationTtlMinutes: 30,
+        passwordResetTtlMinutes: 30,
+        cookieName: 'real_estate_refresh',
+        rateLimits: {
+          credentials: { ttlMs: 60_000, limit: 10 },
+          refresh: { ttlMs: 60_000, limit: 30 },
+        },
+      },
+    });
+  });
+
+  it('bắt buộc DATABASE_URL', () => {
+    expect(captureError({ JWT_ACCESS_SECRET: JWT_SECRET }).problems.join('\n')).toMatch(/DATABASE_URL/);
+  });
+
+  it('kiểm tra DIRECT_URL nếu được khai báo', () => {
+    const error = captureError(baseEnv({ DIRECT_URL: `postgresql://prisma:${SECRET}@db.example.test:5432/postgres` }));
+    expect(error.problems).toEqual(['DIRECT_URL: phải bật SSL bằng sslmode=require (hoặc verify-full)']);
+  });
+
+  it('production: bắt buộc SSL kể cả localhost, bắt buộc CORS_ORIGINS, tắt Swagger mặc định', () => {
+    const error = captureError(baseEnv({ NODE_ENV: 'production', DATABASE_URL: 'postgresql://u:p@localhost:5432/db' }));
+    expect(error.problems).toEqual(
+      expect.arrayContaining([expect.stringMatching(/^DATABASE_URL: .*SSL/), 'CORS_ORIGINS: bắt buộc ở production']),
+    );
+
+    const config = parseEnv(baseEnv({ NODE_ENV: 'production', CORS_ORIGINS: 'https://app.example.test' }));
+    expect(config.swagger.enabled).toBe(false);
+    expect(config.cors.origins).toEqual(['https://app.example.test']);
+  });
+
+  it('từ chối origin CORS có đường dẫn hoặc không phải http(s)', () => {
+    const error = captureError(baseEnv({ CORS_ORIGINS: 'https://app.example.test/path' }));
+    expect(error.problems[0]).toMatch(/^CORS_ORIGINS/);
+  });
+
+  it('không bao giờ đưa connection string vào thông báo lỗi', () => {
+    const error = captureError(
+      baseEnv({ DATABASE_URL: `postgresql://prisma:${SECRET}@db.example.test:5432/postgres`, API_PORT: 'abc' }),
+    );
+    expect(error.message).not.toContain(SECRET);
+    expect(error.message).not.toContain('db.example.test');
+  });
+
+  it('DATABASE_SSL_CA_PATH tương đối được resolve theo apps/api thành đường dẫn tuyệt đối', () => {
+    const config = parseEnv(baseEnv({ DATABASE_SSL_CA_PATH: './package.json' }));
+    expect(config.database.sslCaPath).toBe(join(API_APP_ROOT, 'package.json'));
+  });
+
+  it('DATABASE_SSL_CA_PATH trỏ tới file không tồn tại bị từ chối', () => {
+    const error = captureError(baseEnv({ DATABASE_SSL_CA_PATH: './certs/does-not-exist.crt' }));
+    expect(error.problems).toEqual(['DATABASE_SSL_CA_PATH: không tìm thấy file']);
+  });
+
+  describe('auth', () => {
+    it('bắt buộc JWT_ACCESS_SECRET tối thiểu 32 byte và không in giá trị khi lỗi', () => {
+      expect(captureError(baseEnv({ JWT_ACCESS_SECRET: undefined })).problems.join()).toMatch(/JWT_ACCESS_SECRET/);
+
+      const error = captureError(baseEnv({ JWT_ACCESS_SECRET: 'short-secret-value' }));
+      expect(error.problems).toEqual(['JWT_ACCESS_SECRET: tối thiểu 32 byte']);
+      expect(error.message).not.toContain('short-secret-value');
+    });
+
+    it('production từ chối secret còn là placeholder', () => {
+      const error = captureError(
+        baseEnv({
+          NODE_ENV: 'production',
+          CORS_ORIGINS: 'https://app.example.test',
+          JWT_ACCESS_SECRET: 'CHANGE_ME_WITH_AT_LEAST_32_RANDOM_BYTES',
+        }),
+      );
+      expect(error.problems).toEqual(['JWT_ACCESS_SECRET: vẫn là giá trị mẫu, cần secret ngẫu nhiên']);
+    });
+
+    it('đọc thời hạn token và các tùy chọn', () => {
+      const config = parseEnv(
+        baseEnv({
+          JWT_ACCESS_TTL: '10m',
+          JWT_ISSUER: 'issuer-x',
+          JWT_AUDIENCE: 'audience-y',
+          REFRESH_TOKEN_TTL_DAYS: '7',
+          EMAIL_VERIFICATION_TTL_MINUTES: '60',
+          PASSWORD_RESET_TTL_MINUTES: '15',
+          AUTH_COOKIE_NAME: 'rt',
+          TRUST_PROXY: 'true',
+        }),
+      );
+      expect(config.auth.jwt).toMatchObject({ ttlSeconds: 600, issuer: 'issuer-x', audience: 'audience-y' });
+      expect(config.auth).toMatchObject({
+        refreshTokenTtlDays: 7,
+        emailVerificationTtlMinutes: 60,
+        passwordResetTtlMinutes: 15,
+        cookieName: 'rt',
+      });
+      expect(config.trustProxy).toBe(true);
+    });
+
+    it('từ chối thời hạn access token sai định dạng hoặc ngoài khoảng 1 phút – 1 giờ', () => {
+      expect(captureError(baseEnv({ JWT_ACCESS_TTL: '15 minutes' })).problems[0]).toMatch(/^JWT_ACCESS_TTL/);
+      expect(captureError(baseEnv({ JWT_ACCESS_TTL: '2h' })).problems[0]).toMatch(/^JWT_ACCESS_TTL/);
+      expect(captureError(baseEnv({ JWT_ACCESS_TTL: '30s' })).problems[0]).toMatch(/^JWT_ACCESS_TTL/);
+    });
+
+    it('từ chối tên cookie không hợp lệ', () => {
+      expect(captureError(baseEnv({ AUTH_COOKIE_NAME: 'bad name;' })).problems[0]).toMatch(/^AUTH_COOKIE_NAME/);
+    });
+  });
+});

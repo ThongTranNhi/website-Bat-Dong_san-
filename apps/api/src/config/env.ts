@@ -1,0 +1,200 @@
+import { existsSync } from 'node:fs';
+import { z } from 'zod';
+import { envFileCandidates, resolveFromAppRoot } from './app-paths.js';
+import { findDatabaseUrlProblem } from './database-url.js';
+
+const DEFAULT_DEV_CORS_ORIGINS = ['http://localhost:3000', 'http://localhost:5173'];
+const MIN_JWT_SECRET_BYTES = 32;
+const PLACEHOLDER_MARKER = 'CHANGE_ME';
+
+/**
+ * Giới hạn tần suất cho các endpoint xác thực, tính theo IP và theo từng endpoint.
+ * Hằng số ở đây (không qua biến môi trường); test có thể ghi đè qua AppConfig.
+ */
+const DEFAULT_AUTH_RATE_LIMITS = {
+  /** register, login, verify-email, resend-verification, forgot-password, reset-password */
+  credentials: { ttlMs: 60_000, limit: 10 },
+  refresh: { ttlMs: 60_000, limit: 30 },
+};
+
+export interface RateLimit {
+  ttlMs: number;
+  limit: number;
+}
+
+export interface AppConfig {
+  nodeEnv: 'development' | 'test' | 'production';
+  port: number;
+  database: {
+    /** Kết nối runtime của NestJS. */
+    url: string;
+    /** Đường dẫn tuyệt đối tới file CA (PEM) để xác minh chứng chỉ SSL của Supabase. */
+    sslCaPath?: string;
+  };
+  /** Bật `trust proxy` của Express khi API chạy sau Nginx, để lấy đúng IP client. */
+  trustProxy: boolean;
+  cors: { origins: string[] };
+  swagger: { enabled: boolean };
+  auth: {
+    jwt: { secret: string; ttlSeconds: number; issuer: string; audience: string };
+    refreshTokenTtlDays: number;
+    emailVerificationTtlMinutes: number;
+    passwordResetTtlMinutes: number;
+    cookieName: string;
+    rateLimits: { credentials: RateLimit; refresh: RateLimit };
+  };
+}
+
+const DURATION_UNITS_IN_SECONDS = { s: 1, m: 60, h: 3600 } as const;
+
+/** "15m" → 900. Chỉ nhận số nguyên dương kèm đơn vị s, m hoặc h. */
+export function parseDurationSeconds(value: string): number | null {
+  const match = /^(\d+)([smh])$/.exec(value);
+  if (!match) return null;
+  return Number(match[1]) * DURATION_UNITS_IN_SECONDS[match[2] as keyof typeof DURATION_UNITS_IN_SECONDS];
+}
+
+const booleanFlag = z.enum(['true', 'false']).transform((value) => value === 'true');
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
+  DATABASE_URL: z.string({ error: 'bắt buộc' }).min(1, 'bắt buộc'),
+  // Runtime không cần DIRECT_URL (dành cho Prisma CLI); nếu có thì vẫn phải hợp lệ.
+  DIRECT_URL: z.string().min(1).optional(),
+  DATABASE_SSL_CA_PATH: z.string().min(1).optional(),
+  CORS_ORIGINS: z.string().optional(),
+  SWAGGER_ENABLED: booleanFlag.optional(),
+  TRUST_PROXY: booleanFlag.default(false),
+  JWT_ACCESS_SECRET: z.string({ error: 'bắt buộc' }).min(1, 'bắt buộc'),
+  JWT_ACCESS_TTL: z
+    .string()
+    .default('15m')
+    .transform((value, context) => {
+      const seconds = parseDurationSeconds(value);
+      if (seconds === null || seconds < 60 || seconds > 3600) {
+        context.addIssue({ code: 'custom', message: 'phải có dạng như 15m, trong khoảng 1m đến 1h' });
+        return z.NEVER;
+      }
+      return seconds;
+    }),
+  JWT_ISSUER: z.string().min(1).max(100).default('real-estate-api'),
+  JWT_AUDIENCE: z.string().min(1).max(100).default('real-estate-platform'),
+  REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(30),
+  EMAIL_VERIFICATION_TTL_MINUTES: z.coerce.number().int().min(5).max(1440).default(30),
+  PASSWORD_RESET_TTL_MINUTES: z.coerce.number().int().min(5).max(1440).default(30),
+  AUTH_COOKIE_NAME: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{1,64}$/, 'chỉ gồm chữ, số, "_" hoặc "-" (tối đa 64 ký tự)')
+    .default('real_estate_refresh'),
+});
+
+type RawEnv = z.infer<typeof envSchema>;
+
+function parseOrigins(value: string): string[] {
+  return value
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
+function isHttpOrigin(origin: string): boolean {
+  try {
+    const url = new URL(origin);
+    return (url.protocol === 'http:' || url.protocol === 'https:') && url.origin === origin;
+  } catch {
+    return false;
+  }
+}
+
+/** Các ràng buộc phụ thuộc nhiều biến. Trả về danh sách lỗi dạng "KEY: mô tả". */
+function findCrossFieldProblems(env: RawEnv): string[] {
+  const problems: string[] = [];
+  const isProduction = env.NODE_ENV === 'production';
+  const rules = { allowInsecureLocalhost: !isProduction };
+
+  const databaseUrlProblem = findDatabaseUrlProblem(env.DATABASE_URL, rules);
+  if (databaseUrlProblem) problems.push(`DATABASE_URL: ${databaseUrlProblem}`);
+
+  if (env.DIRECT_URL) {
+    const directUrlProblem = findDatabaseUrlProblem(env.DIRECT_URL, rules);
+    if (directUrlProblem) problems.push(`DIRECT_URL: ${directUrlProblem}`);
+  }
+
+  if (env.DATABASE_SSL_CA_PATH && !existsSync(resolveFromAppRoot(env.DATABASE_SSL_CA_PATH))) {
+    problems.push('DATABASE_SSL_CA_PATH: không tìm thấy file');
+  }
+
+  // Không bao giờ đưa secret vào thông báo lỗi.
+  if (Buffer.byteLength(env.JWT_ACCESS_SECRET, 'utf8') < MIN_JWT_SECRET_BYTES) {
+    problems.push(`JWT_ACCESS_SECRET: tối thiểu ${MIN_JWT_SECRET_BYTES} byte`);
+  } else if (isProduction && env.JWT_ACCESS_SECRET.includes(PLACEHOLDER_MARKER)) {
+    problems.push('JWT_ACCESS_SECRET: vẫn là giá trị mẫu, cần secret ngẫu nhiên');
+  }
+
+  if (isProduction && !env.CORS_ORIGINS) {
+    problems.push('CORS_ORIGINS: bắt buộc ở production');
+  }
+  const invalidOrigins = parseOrigins(env.CORS_ORIGINS ?? '').filter((origin) => !isHttpOrigin(origin));
+  if (invalidOrigins.length > 0) {
+    problems.push(`CORS_ORIGINS: mỗi giá trị phải là origin http(s) không có đường dẫn, ví dụ https://example.com`);
+  }
+  return problems;
+}
+
+export class EnvValidationError extends Error {
+  constructor(readonly problems: string[]) {
+    super(`Biến môi trường không hợp lệ:\n${problems.map((problem) => `- ${problem}`).join('\n')}`);
+    this.name = 'EnvValidationError';
+  }
+}
+
+/**
+ * Đọc và kiểm tra biến môi trường. Thông báo lỗi chỉ nêu tên biến và lý do,
+ * không bao giờ chứa giá trị (connection string có mật khẩu).
+ */
+export function parseEnv(source: Record<string, string | undefined>): AppConfig {
+  const result = envSchema.safeParse(source);
+  if (!result.success) {
+    throw new EnvValidationError(result.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`));
+  }
+
+  const env = result.data;
+  const problems = findCrossFieldProblems(env);
+  if (problems.length > 0) throw new EnvValidationError(problems);
+
+  return {
+    nodeEnv: env.NODE_ENV,
+    port: env.API_PORT,
+    trustProxy: env.TRUST_PROXY,
+    database: {
+      url: env.DATABASE_URL,
+      sslCaPath: env.DATABASE_SSL_CA_PATH ? resolveFromAppRoot(env.DATABASE_SSL_CA_PATH) : undefined,
+    },
+    cors: { origins: env.CORS_ORIGINS ? parseOrigins(env.CORS_ORIGINS) : DEFAULT_DEV_CORS_ORIGINS },
+    swagger: { enabled: env.SWAGGER_ENABLED ?? env.NODE_ENV !== 'production' },
+    auth: {
+      jwt: {
+        secret: env.JWT_ACCESS_SECRET,
+        ttlSeconds: env.JWT_ACCESS_TTL,
+        issuer: env.JWT_ISSUER,
+        audience: env.JWT_AUDIENCE,
+      },
+      refreshTokenTtlDays: env.REFRESH_TOKEN_TTL_DAYS,
+      emailVerificationTtlMinutes: env.EMAIL_VERIFICATION_TTL_MINUTES,
+      passwordResetTtlMinutes: env.PASSWORD_RESET_TTL_MINUTES,
+      cookieName: env.AUTH_COOKIE_NAME,
+      rateLimits: DEFAULT_AUTH_RATE_LIMITS,
+    },
+  };
+}
+
+/**
+ * Nạp file .env khi chạy local (apps/api/.env được ưu tiên, sau đó .env ở gốc monorepo),
+ * bất kể lệnh được chạy từ thư mục nào. Biến đã có trong môi trường (ví dụ trên VPS) không bị ghi đè.
+ */
+export function loadEnvFiles(): void {
+  for (const candidate of envFileCandidates()) {
+    if (existsSync(candidate)) process.loadEnvFile(candidate);
+  }
+}

@@ -1,0 +1,94 @@
+import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { JwtModule, JwtService } from '@nestjs/jwt';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { APP_CONFIG } from '../../config/app-config.token.js';
+import type { AppConfig } from '../../config/env.js';
+import { AuthController } from './auth/auth.controller.js';
+import { AuthGuard } from './auth/auth.guard.js';
+import { AuthenticationService } from './auth/authentication.service.js';
+import { LoginService } from './auth/login.service.js';
+import { PermissionsGuard } from './auth/permissions.guard.js';
+import { CREDENTIALS_THROTTLER, REFRESH_THROTTLER } from './auth/rate-limit.js';
+import { RefreshCookie } from './auth/refresh-cookie.js';
+import { RegistrationService } from './auth/registration.service.js';
+import { RolesGuard } from './auth/roles.guard.js';
+import { PrismaRolesRepository } from './roles/prisma-roles.repository.js';
+import { RolesController } from './roles/roles.controller.js';
+import { RolesRepository } from './roles/roles.repository.js';
+import { PrismaSessionsRepository } from './sessions/prisma-sessions.repository.js';
+import { SessionService } from './sessions/session.service.js';
+import { SessionsController } from './sessions/sessions.controller.js';
+import { SessionsRepository } from './sessions/sessions.repository.js';
+import { AccessTokenService } from './shared/access-token.service.js';
+import { Clock, SystemClock } from './shared/clock.js';
+import { EmailSender, NoopEmailSender } from './shared/email-sender.js';
+import { Argon2PasswordHasher, PasswordHasher } from './shared/password-hasher.js';
+import { LoggerSecurityAuditLog, SecurityAuditLog } from './shared/security-audit.js';
+import { PrismaUsersRepository } from './users/prisma-users.repository.js';
+import { UserDirectory } from './users/user-directory.js';
+import { UsersRepository } from './users/users.repository.js';
+import { EmailVerificationService } from './verification/email-verification.service.js';
+import {
+  EmailVerificationTokenRepository,
+  PasswordResetTokenRepository,
+} from './verification/one-time-token.repository.js';
+import { PasswordResetService } from './verification/password-reset.service.js';
+import {
+  PrismaEmailVerificationTokenRepository,
+  PrismaPasswordResetTokenRepository,
+} from './verification/prisma-one-time-token.repositories.js';
+
+/**
+ * Bounded context Identity: đăng ký, đăng nhập, session, xác minh email, đặt lại mật khẩu, RBAC.
+ * Đăng ký AuthGuard và RolesGuard toàn cục: mọi route yêu cầu đăng nhập trừ khi có @Public().
+ */
+@Module({
+  imports: [
+    // Secret và tùy chọn ký được truyền tường minh trong AccessTokenService.
+    JwtModule.register({}),
+    ThrottlerModule.forRootAsync({
+      inject: [APP_CONFIG],
+      useFactory: (config: AppConfig) => [
+        { name: CREDENTIALS_THROTTLER, ...toThrottler(config.auth.rateLimits.credentials) },
+        { name: REFRESH_THROTTLER, ...toThrottler(config.auth.rateLimits.refresh) },
+      ],
+    }),
+  ],
+  controllers: [AuthController, SessionsController, RolesController],
+  providers: [
+    // Thứ tự quan trọng: AuthGuard chạy trước RolesGuard và PermissionsGuard.
+    { provide: APP_GUARD, useClass: AuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
+    { provide: APP_GUARD, useClass: PermissionsGuard },
+    {
+      provide: AccessTokenService,
+      inject: [JwtService, APP_CONFIG],
+      useFactory: (jwt: JwtService, config: AppConfig) => new AccessTokenService(jwt, config.auth.jwt),
+    },
+    { provide: PasswordHasher, useClass: Argon2PasswordHasher },
+    { provide: Clock, useClass: SystemClock },
+    { provide: EmailSender, useClass: NoopEmailSender },
+    { provide: SecurityAuditLog, useClass: LoggerSecurityAuditLog },
+    { provide: UsersRepository, useClass: PrismaUsersRepository },
+    { provide: SessionsRepository, useClass: PrismaSessionsRepository },
+    { provide: EmailVerificationTokenRepository, useClass: PrismaEmailVerificationTokenRepository },
+    { provide: PasswordResetTokenRepository, useClass: PrismaPasswordResetTokenRepository },
+    { provide: RolesRepository, useClass: PrismaRolesRepository },
+    AuthenticationService,
+    RegistrationService,
+    LoginService,
+    SessionService,
+    EmailVerificationService,
+    PasswordResetService,
+    RefreshCookie,
+    UserDirectory,
+  ],
+  // Clock và UserDirectory là API công khai cho module khác (xem identity/index.ts).
+  exports: [Clock, UserDirectory],
+})
+export class IdentityModule {}
+
+function toThrottler(limit: AppConfig['auth']['rateLimits']['credentials']) {
+  return { ttl: limit.ttlMs, limit: limit.limit };
+}

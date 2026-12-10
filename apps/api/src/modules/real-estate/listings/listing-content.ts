@@ -1,0 +1,80 @@
+import type {
+  ListingContent,
+  PriceUnit,
+  TransactionType,
+} from '../shared/listing-types.js';
+
+/** Bán: giá tổng; cho thuê: giá mỗi tháng. Suy ra từ loại giao dịch, người dùng không tự chọn. */
+export function priceUnitFor(transactionType: TransactionType): PriceUnit {
+  return transactionType === 'RENT' ? 'PER_MONTH' : 'TOTAL';
+}
+
+export function emptyContent(input: {
+  categoryId: string;
+  locationId: string;
+  transactionType: TransactionType;
+}): ListingContent {
+  return {
+    title: null,
+    description: null,
+    priceAmount: null,
+    priceUnit: priceUnitFor(input.transactionType),
+    isNegotiable: false,
+    categoryId: input.categoryId,
+    locationId: input.locationId,
+    publicAddress: null,
+    area: null,
+    bedrooms: null,
+    bathrooms: null,
+    floors: null,
+    frontage: null,
+    direction: null,
+    legalStatus: null,
+    fullAddress: null,
+    latitude: null,
+    longitude: null,
+    ownerName: null,
+    ownerPhone: null,
+    viewingNote: null,
+    noteForStaff: null,
+  };
+}
+
+/** Trường thành viên được sửa (priceUnit suy ra từ loại giao dịch nên không có ở đây). */
+export type ListingContentPatch = Partial<Omit<ListingContent, 'priceUnit'>>;
+
+/** Áp dụng bản vá: chỉ đổi trường có mặt trong patch; `null` xóa giá trị. */
+export function applyContentPatch(
+  current: ListingContent,
+  patch: ListingContentPatch,
+): ListingContent {
+  const next: ListingContent = { ...current };
+  for (const key of Object.keys(patch) as (keyof ListingContentPatch)[]) {
+    const value = patch[key];
+    if (value !== undefined) Object.assign(next, { [key]: value });
+  }
+  return next;
+}
+
+function isBlank(value: string | null): boolean {
+  return value === null || value.trim().length === 0;
+}
+
+/**
+ * Trường bắt buộc trước khi gửi duyệt. Phải khớp với check constraint
+ * listing_revisions_submitted_complete_chk trong migration real_estate_core.
+ */
+export function findMissingFields(content: ListingContent): string[] {
+  const missing: string[] = [];
+  if (isBlank(content.title)) missing.push('title');
+  if (isBlank(content.description)) missing.push('description');
+  if (content.priceAmount === null && !content.isNegotiable)
+    missing.push('priceAmount');
+  if (content.area === null) missing.push('area');
+  if (content.legalStatus === null) missing.push('legalStatus');
+  if (isBlank(content.publicAddress)) missing.push('publicAddress');
+  if (isBlank(content.fullAddress)) missing.push('fullAddress');
+  if (isBlank(content.ownerName)) missing.push('ownerName');
+  if (isBlank(content.ownerPhone)) missing.push('ownerPhone');
+  return missing;
+}

@@ -1,0 +1,162 @@
+import {
+  createRealEstateServices,
+  PASSING_CHECKLIST,
+  publishListing,
+  submitCompleteListing,
+} from '../../../../test/support/real-estate-services.js';
+import { RealEstateError } from '../shared/real-estate-error.js';
+import type { PublicListingFilter } from './public-listings.query.js';
+
+const FILTER: PublicListingFilter = { sort: 'newest', page: 1, pageSize: 20 };
+const PRIVATE_VALUES = [
+  '12 Đường Lê Lợi',
+  '0900000111',
+  'Chủ nhà minh họa',
+  'Ghi chú riêng cho nhân viên',
+  '10.7731',
+  '106.7004',
+];
+
+describe('PublicListingsService', () => {
+  it('tin chưa duyệt không xuất hiện công khai', async () => {
+    const services = createRealEstateServices();
+    await services.memberListings.create(services.users.member.id, {
+      transactionType: 'SALE',
+      categoryId: services.catalog.house.id,
+      locationId: services.catalog.ward.id,
+    });
+    await submitCompleteListing(services);
+
+    expect((await services.publicListings.list(FILTER)).totalItems).toBe(0);
+  });
+
+  it('chỉ trả dữ liệu công khai, không có thông tin riêng của chủ nhà hay id nội bộ', async () => {
+    const services = createRealEstateServices();
+    const { slug } = await publishListing(services);
+
+    const detail = await services.publicListings.getBySlug(slug);
+    const list = await services.publicListings.list(FILTER);
+    const serialized = JSON.stringify([detail, list]);
+
+    for (const value of PRIVATE_VALUES) expect(serialized).not.toContain(value);
+    for (const key of [
+      'memberId',
+      'propertyId',
+      'ownerName',
+      'ownerPhone',
+      'fullAddress',
+      'latitude',
+      'internalNote',
+      'moderator',
+    ]) {
+      expect(serialized).not.toContain(`"${key}"`);
+    }
+    expect(detail).toMatchObject({
+      slug,
+      title: 'Nhà phố 3 tầng gần chợ Bến Thành',
+      publicAddress: 'Đường Lê Lợi',
+      category: { slug: 'nha-rieng', name: 'Nhà riêng' },
+      locations: [
+        { level: 'PROVINCE', slug: 'ho-chi-minh', name: 'TP. Hồ Chí Minh' },
+        { level: 'WARD', slug: 'phuong-ben-nghe', name: 'Phường Bến Nghé' },
+      ],
+      price: { amount: 8_500_000_000, unit: 'TOTAL', isNegotiable: false },
+    });
+  });
+
+  it('bản đã duyệt cũ vẫn công khai trong lúc bản mới chờ duyệt hoặc bị từ chối', async () => {
+    const services = createRealEstateServices();
+    const { listingId, slug } = await publishListing(services);
+    await services.memberListings.update(services.users.member.id, listingId, {
+      title: 'Tiêu đề mới chưa duyệt',
+    });
+    await services.memberListings.submit(services.users.member.id, listingId);
+
+    expect((await services.publicListings.getBySlug(slug)).title).toBe(
+      'Nhà phố 3 tầng gần chợ Bến Thành',
+    );
+
+    const pendingRevision = services.store.revisionsOf(listingId)[1].id;
+    await services.moderation.reject(
+      services.users.moderator.id,
+      pendingRevision,
+      {
+        checklist: PASSING_CHECKLIST,
+        reasonCode: 'OTHER',
+        memberFeedback: 'Không phù hợp',
+      },
+    );
+    expect((await services.publicListings.getBySlug(slug)).title).toBe(
+      'Nhà phố 3 tầng gần chợ Bến Thành',
+    );
+  });
+
+  it('tin đã lưu trữ hoặc slug không tồn tại trả LISTING_NOT_FOUND', async () => {
+    const services = createRealEstateServices();
+    const { listingId, slug } = await publishListing(services);
+    await services.memberListings.archive(services.users.member.id, listingId);
+
+    for (const target of [slug, 'khong-ton-tai']) {
+      const error = await services.publicListings
+        .getBySlug(target)
+        .catch((caught: unknown) => caught);
+      expect((error as RealEstateError).code).toBe('LISTING_NOT_FOUND');
+    }
+  });
+
+  it('lọc theo category, location (gồm cấp con), giá, diện tích; sắp xếp và phân trang', async () => {
+    const services = createRealEstateServices();
+    await publishListing(services, {
+      title: 'Nhà A',
+      priceAmount: 3_000_000_000,
+      area: 40,
+    });
+    services.clock.advanceMinutes(1);
+    await publishListing(services, {
+      title: 'Nhà B',
+      priceAmount: 9_000_000_000,
+      area: 120,
+    });
+    services.clock.advanceMinutes(1);
+    await publishListing(services, {
+      title: 'Đất C',
+      categoryId: services.catalog.land.id,
+      locationId: services.catalog.otherWard.id,
+      priceAmount: 2_000_000_000,
+      area: 100,
+    });
+
+    const titles = async (filter: Partial<PublicListingFilter>) =>
+      (await services.publicListings.list({ ...FILTER, ...filter })).items.map(
+        (item) => item.title,
+      );
+
+    expect(
+      await titles({ categorySlug: 'nha-rieng', sort: 'price_asc' }),
+    ).toEqual(['Nhà A', 'Nhà B']);
+    expect(await titles({ locationId: services.catalog.province.id })).toEqual([
+      'Nhà B',
+      'Nhà A',
+    ]);
+    expect(
+      await titles({ minPrice: 2_500_000_000, maxPrice: 5_000_000_000 }),
+    ).toEqual(['Nhà A']);
+    expect(await titles({ minArea: 100, sort: 'area_desc' })).toEqual([
+      'Nhà B',
+      'Đất C',
+    ]);
+
+    const page = await services.publicListings.list({
+      ...FILTER,
+      page: 2,
+      pageSize: 2,
+    });
+    expect(page).toMatchObject({
+      page: 2,
+      pageSize: 2,
+      totalItems: 3,
+      totalPages: 2,
+    });
+    expect(page.items).toHaveLength(1);
+  });
+});

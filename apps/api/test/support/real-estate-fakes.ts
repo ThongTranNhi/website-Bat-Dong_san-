@@ -1,0 +1,559 @@
+import { randomUUID } from 'node:crypto';
+import {
+  type CategoryRecord,
+  CategoriesRepository,
+} from '../../src/modules/real-estate/categories/categories.repository.js';
+import {
+  ListingsRepository,
+  type MemberListingFilter,
+  type NewListing,
+  type NewRevision,
+} from '../../src/modules/real-estate/listings/listings.repository.js';
+import {
+  type PublicListingFilter,
+  type PublicListingRecord,
+  PublicListingsQuery,
+} from '../../src/modules/real-estate/listings/public-listings.query.js';
+import {
+  type LocationFilter,
+  type LocationRecord,
+  LocationsRepository,
+} from '../../src/modules/real-estate/locations/locations.repository.js';
+import {
+  type DecisionResult,
+  type DecisionWrite,
+  ModerationRepository,
+  type ModerationQueueItem,
+  type ReviewRecord,
+} from '../../src/modules/real-estate/moderation/moderation.repository.js';
+import {
+  type DecisionRecord,
+  type ListingAggregate,
+  type ListingContent,
+  type ListingRecord,
+  type ListingStatus,
+  type Page,
+  type RevisionRecord,
+  toPage,
+} from '../../src/modules/real-estate/shared/listing-types.js';
+
+// Test double in-memory cho các port Real Estate. Mô phỏng các ràng buộc mà bản Prisma phải đảm bảo:
+// unique (listing, revision_number), unique decision theo revision, unique slug và cập nhật có điều kiện.
+// Mỗi thao tác ghi kiểm tra và đổi trạng thái đồng bộ (không await ở giữa) nên tương đương nguyên tử.
+
+const copy = <T>(value: T): T => structuredClone(value);
+
+export class InMemoryRealEstateStore {
+  readonly categories = new Map<string, CategoryRecord>();
+  readonly locations = new Map<string, LocationRecord>();
+  readonly listings = new Map<string, ListingRecord>();
+  readonly revisions = new Map<string, RevisionRecord>();
+  readonly decisions = new Map<string, DecisionRecord>();
+  readonly properties = new Map<
+    string,
+    { id: string; ownerId: string; syncedFromRevisionId: string | null }
+  >();
+
+  seedCategory(
+    input: Partial<CategoryRecord> & { slug: string },
+  ): CategoryRecord {
+    const category: CategoryRecord = {
+      id: randomUUID(),
+      name: input.slug,
+      allowedTransactionTypes: ['SALE', 'RENT'],
+      sortOrder: this.categories.size,
+      isActive: true,
+      ...input,
+    };
+    this.categories.set(category.id, category);
+    return category;
+  }
+
+  seedLocation(
+    input: Partial<LocationRecord> & {
+      slug: string;
+      level: LocationRecord['level'];
+    },
+  ): LocationRecord {
+    const location: LocationRecord = {
+      id: randomUUID(),
+      code: `${input.slug}-${this.locations.size}`,
+      name: input.slug,
+      parentId: null,
+      isActive: true,
+      ...input,
+    };
+    this.locations.set(location.id, location);
+    return location;
+  }
+
+  revisionsOf(listingId: string): RevisionRecord[] {
+    return [...this.revisions.values()]
+      .filter((revision) => revision.listingId === listingId)
+      .sort((a, b) => a.revisionNumber - b.revisionNumber);
+  }
+
+  aggregate(listing: ListingRecord): ListingAggregate {
+    const revisions = this.revisionsOf(listing.id);
+    const decisions = this.decisionsOf(listing.id);
+    return copy({
+      listing,
+      latestRevision: revisions[revisions.length - 1],
+      approvedRevision: listing.currentApprovedRevisionId
+        ? (this.revisions.get(listing.currentApprovedRevisionId) ?? null)
+        : null,
+      latestDecision: decisions[0] ?? null,
+    });
+  }
+
+  decisionsOf(listingId: string): DecisionRecord[] {
+    const revisionIds = new Set(
+      this.revisionsOf(listingId).map((revision) => revision.id),
+    );
+    return [...this.decisions.values()]
+      .filter((decision) => revisionIds.has(decision.revisionId))
+      .sort(
+        (a, b) =>
+          b.decidedAt.getTime() - a.decidedAt.getTime() ||
+          b.revisionNumber - a.revisionNumber,
+      );
+  }
+
+  insertRevision(input: NewRevision): RevisionRecord {
+    const revision: RevisionRecord = {
+      ...input.content,
+      id: randomUUID(),
+      listingId: input.listingId,
+      revisionNumber: input.revisionNumber,
+      status: 'DRAFT',
+      createdById: input.createdById,
+      submittedAt: null,
+      createdAt: input.now,
+      updatedAt: input.now,
+    };
+    this.revisions.set(revision.id, revision);
+    return revision;
+  }
+
+  /** Chuỗi địa giới từ cấp cao nhất xuống location đã cho. */
+  locationChain(locationId: string): LocationRecord[] {
+    const chain: LocationRecord[] = [];
+    let current = this.locations.get(locationId);
+    while (current) {
+      chain.unshift(current);
+      current = current.parentId
+        ? this.locations.get(current.parentId)
+        : undefined;
+    }
+    return chain;
+  }
+}
+
+export class InMemoryCategoriesRepository extends CategoriesRepository {
+  constructor(private readonly store: InMemoryRealEstateStore) {
+    super();
+  }
+
+  async listActive(): Promise<CategoryRecord[]> {
+    return [...this.store.categories.values()]
+      .filter((category) => category.isActive)
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map(copy);
+  }
+
+  async findById(id: string): Promise<CategoryRecord | null> {
+    const category = this.store.categories.get(id);
+    return category ? copy(category) : null;
+  }
+}
+
+export class InMemoryLocationsRepository extends LocationsRepository {
+  constructor(private readonly store: InMemoryRealEstateStore) {
+    super();
+  }
+
+  async listActive(filter: LocationFilter): Promise<LocationRecord[]> {
+    return [...this.store.locations.values()]
+      .filter(
+        (location) =>
+          location.isActive &&
+          (filter.level === undefined || location.level === filter.level) &&
+          (filter.parentId === undefined ||
+            location.parentId === filter.parentId),
+      )
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(copy);
+  }
+
+  async findById(id: string): Promise<LocationRecord | null> {
+    const location = this.store.locations.get(id);
+    return location ? copy(location) : null;
+  }
+}
+
+export class InMemoryListingsRepository extends ListingsRepository {
+  constructor(private readonly store: InMemoryRealEstateStore) {
+    super();
+  }
+
+  async create(input: NewListing): Promise<ListingAggregate> {
+    const propertyId = randomUUID();
+    this.store.properties.set(propertyId, {
+      id: propertyId,
+      ownerId: input.memberId,
+      syncedFromRevisionId: null,
+    });
+    const listing: ListingRecord = {
+      id: randomUUID(),
+      propertyId,
+      memberId: input.memberId,
+      transactionType: input.transactionType,
+      status: 'DRAFT',
+      slug: null,
+      currentApprovedRevisionId: null,
+      submittedAt: null,
+      publishedAt: null,
+      rejectedAt: null,
+      archivedAt: null,
+      createdAt: input.now,
+      updatedAt: input.now,
+    };
+    this.store.listings.set(listing.id, listing);
+    this.store.insertRevision({
+      listingId: listing.id,
+      revisionNumber: 1,
+      createdById: input.memberId,
+      content: input.content,
+      now: input.now,
+    });
+    return this.store.aggregate(listing);
+  }
+
+  async findForMember(
+    listingId: string,
+    memberId: string,
+  ): Promise<ListingAggregate | null> {
+    const listing = this.store.listings.get(listingId);
+    return listing && listing.memberId === memberId
+      ? this.store.aggregate(listing)
+      : null;
+  }
+
+  async listForMember(
+    memberId: string,
+    filter: MemberListingFilter,
+  ): Promise<Page<ListingAggregate>> {
+    const matching = [...this.store.listings.values()]
+      .filter(
+        (listing) =>
+          listing.memberId === memberId &&
+          (!filter.status || listing.status === filter.status),
+      )
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+    const start = (filter.page - 1) * filter.pageSize;
+    const items = matching
+      .slice(start, start + filter.pageSize)
+      .map((listing) => this.store.aggregate(listing));
+    return toPage(items, matching.length, filter.page, filter.pageSize);
+  }
+
+  async updateDraft(
+    revisionId: string,
+    content: ListingContent,
+    now: Date,
+  ): Promise<boolean> {
+    const revision = this.store.revisions.get(revisionId);
+    if (!revision || revision.status !== 'DRAFT') return false;
+    Object.assign(revision, content, { updatedAt: now });
+    return true;
+  }
+
+  async createRevision(input: NewRevision): Promise<boolean> {
+    const exists = this.store
+      .revisionsOf(input.listingId)
+      .some((revision) => revision.revisionNumber === input.revisionNumber);
+    if (exists) return false;
+    this.store.insertRevision(input);
+    return true;
+  }
+
+  async submit(input: {
+    listingId: string;
+    revisionId: string;
+    listingStatus: ListingStatus;
+    now: Date;
+  }): Promise<boolean> {
+    const revision = this.store.revisions.get(input.revisionId);
+    const listing = this.store.listings.get(input.listingId);
+    if (
+      !revision ||
+      !listing ||
+      revision.status !== 'DRAFT' ||
+      listing.status === 'ARCHIVED'
+    )
+      return false;
+    Object.assign(revision, {
+      status: 'SUBMITTED',
+      submittedAt: input.now,
+      updatedAt: input.now,
+    });
+    Object.assign(listing, {
+      status: input.listingStatus,
+      submittedAt: input.now,
+      updatedAt: input.now,
+    });
+    return true;
+  }
+
+  async archive(listingId: string, now: Date): Promise<boolean> {
+    const listing = this.store.listings.get(listingId);
+    const pending = this.store
+      .revisionsOf(listingId)
+      .some((revision) => revision.status === 'SUBMITTED');
+    if (!listing || listing.status === 'ARCHIVED' || pending) return false;
+    Object.assign(listing, {
+      status: 'ARCHIVED',
+      archivedAt: now,
+      updatedAt: now,
+    });
+    return true;
+  }
+}
+
+export class InMemoryPublicListingsQuery extends PublicListingsQuery {
+  constructor(private readonly store: InMemoryRealEstateStore) {
+    super();
+  }
+
+  private toRecord(listing: ListingRecord): PublicListingRecord | null {
+    if (
+      listing.status !== 'PUBLISHED' ||
+      !listing.currentApprovedRevisionId ||
+      !listing.slug ||
+      !listing.publishedAt
+    ) {
+      return null;
+    }
+    const revision = this.store.revisions.get(
+      listing.currentApprovedRevisionId,
+    );
+    const category = revision
+      ? this.store.categories.get(revision.categoryId)
+      : undefined;
+    if (!revision || !category) return null;
+    return copy({
+      slug: listing.slug,
+      transactionType: listing.transactionType,
+      publishedAt: listing.publishedAt,
+      title: revision.title ?? '',
+      description: revision.description ?? '',
+      priceAmount: revision.priceAmount,
+      priceUnit: revision.priceUnit,
+      isNegotiable: revision.isNegotiable,
+      publicAddress: revision.publicAddress ?? '',
+      area: revision.area ?? 0,
+      bedrooms: revision.bedrooms,
+      bathrooms: revision.bathrooms,
+      floors: revision.floors,
+      frontage: revision.frontage,
+      direction: revision.direction,
+      legalStatus: revision.legalStatus ?? 'OTHER',
+      category: { slug: category.slug, name: category.name },
+      locations: this.store
+        .locationChain(revision.locationId)
+        .map(({ level, slug, name }) => ({ level, slug, name })),
+    });
+  }
+
+  private matches(
+    record: PublicListingRecord,
+    listing: ListingRecord,
+    filter: PublicListingFilter,
+  ): boolean {
+    const revision = this.store.revisions.get(
+      listing.currentApprovedRevisionId ?? '',
+    );
+    const chainIds = revision
+      ? this.store
+          .locationChain(revision.locationId)
+          .map((location) => location.id)
+      : [];
+    const price = record.priceAmount;
+    return (
+      (!filter.categorySlug || record.category.slug === filter.categorySlug) &&
+      (!filter.locationId || chainIds.includes(filter.locationId)) &&
+      (!filter.transactionType ||
+        record.transactionType === filter.transactionType) &&
+      (filter.minPrice === undefined ||
+        (price !== null && price >= filter.minPrice)) &&
+      (filter.maxPrice === undefined ||
+        (price !== null && price <= filter.maxPrice)) &&
+      (filter.minArea === undefined || record.area >= filter.minArea) &&
+      (filter.maxArea === undefined || record.area <= filter.maxArea)
+    );
+  }
+
+  async list(filter: PublicListingFilter): Promise<Page<PublicListingRecord>> {
+    const compare: Record<
+      PublicListingFilter['sort'],
+      (a: PublicListingRecord, b: PublicListingRecord) => number
+    > = {
+      newest: (a, b) => b.publishedAt.getTime() - a.publishedAt.getTime(),
+      price_asc: (a, b) =>
+        (a.priceAmount ?? Infinity) - (b.priceAmount ?? Infinity),
+      price_desc: (a, b) =>
+        (b.priceAmount ?? -Infinity) - (a.priceAmount ?? -Infinity),
+      area_desc: (a, b) => b.area - a.area,
+    };
+    const matching = [...this.store.listings.values()]
+      .flatMap((listing) => {
+        const record = this.toRecord(listing);
+        return record && this.matches(record, listing, filter) ? [record] : [];
+      })
+      .sort(compare[filter.sort]);
+    const start = (filter.page - 1) * filter.pageSize;
+    return toPage(
+      matching.slice(start, start + filter.pageSize),
+      matching.length,
+      filter.page,
+      filter.pageSize,
+    );
+  }
+
+  async findBySlug(slug: string): Promise<PublicListingRecord | null> {
+    const listing = [...this.store.listings.values()].find(
+      (candidate) => candidate.slug === slug,
+    );
+    return listing ? this.toRecord(listing) : null;
+  }
+}
+
+export class InMemoryModerationRepository extends ModerationRepository {
+  constructor(private readonly store: InMemoryRealEstateStore) {
+    super();
+  }
+
+  async listQueue(
+    page: number,
+    pageSize: number,
+  ): Promise<Page<ModerationQueueItem>> {
+    const items = [...this.store.revisions.values()]
+      .filter((revision) => revision.status === 'SUBMITTED')
+      .sort(
+        (a, b) =>
+          (a.submittedAt?.getTime() ?? 0) - (b.submittedAt?.getTime() ?? 0),
+      )
+      .map((revision) => {
+        const listing = this.store.listings.get(revision.listingId)!;
+        return {
+          revisionId: revision.id,
+          listingId: listing.id,
+          revisionNumber: revision.revisionNumber,
+          title: revision.title ?? '',
+          memberId: listing.memberId,
+          transactionType: listing.transactionType,
+          submittedAt: revision.submittedAt!,
+          isUpdateOfPublishedListing:
+            listing.currentApprovedRevisionId !== null,
+        };
+      });
+    const start = (page - 1) * pageSize;
+    return toPage(
+      items.slice(start, start + pageSize),
+      items.length,
+      page,
+      pageSize,
+    );
+  }
+
+  async findForReview(revisionId: string): Promise<ReviewRecord | null> {
+    const revision = this.store.revisions.get(revisionId);
+    const listing = revision
+      ? this.store.listings.get(revision.listingId)
+      : undefined;
+    if (!revision || !listing) return null;
+    return copy({
+      listing,
+      revision,
+      approvedRevision: listing.currentApprovedRevisionId
+        ? (this.store.revisions.get(listing.currentApprovedRevisionId) ?? null)
+        : null,
+      decisions: this.store.decisionsOf(listing.id),
+    });
+  }
+
+  async recordDecision(input: DecisionWrite): Promise<DecisionResult> {
+    const revision = this.store.revisions.get(input.revisionId);
+    const listing = this.store.listings.get(input.listingId);
+    if (!revision || !listing || revision.status !== 'SUBMITTED')
+      return 'already-decided';
+    const slugTaken =
+      input.slug !== null &&
+      listing.slug === null &&
+      [...this.store.listings.values()].some(
+        (other) => other.slug === input.slug,
+      );
+    if (slugTaken) return 'slug-taken';
+
+    Object.assign(revision, {
+      status: input.plan.revisionStatus,
+      updatedAt: input.now,
+    });
+    const decisionId = randomUUID();
+    this.store.decisions.set(decisionId, {
+      id: decisionId,
+      revisionId: revision.id,
+      revisionNumber: revision.revisionNumber,
+      moderatorId: input.moderatorId,
+      decision: input.decision,
+      reasonCode: input.reasonCode,
+      checklist: input.checklist,
+      internalNote: input.internalNote,
+      memberFeedback: input.memberFeedback,
+      decidedAt: input.now,
+    });
+
+    if (input.decision === 'APPROVED') {
+      if (input.plan.supersededRevisionId) {
+        const previous = this.store.revisions.get(
+          input.plan.supersededRevisionId,
+        );
+        if (previous)
+          Object.assign(previous, {
+            status: 'SUPERSEDED',
+            updatedAt: input.now,
+          });
+      }
+      Object.assign(listing, {
+        status: input.plan.listingStatus,
+        currentApprovedRevisionId: revision.id,
+        slug: listing.slug ?? input.slug,
+        publishedAt: input.publishedAt,
+        updatedAt: input.now,
+      });
+      const property = this.store.properties.get(listing.propertyId);
+      if (property) property.syncedFromRevisionId = revision.id;
+    } else {
+      Object.assign(listing, {
+        status: input.plan.listingStatus,
+        ...(input.decision === 'REJECTED' ? { rejectedAt: input.now } : {}),
+        updatedAt: input.now,
+      });
+    }
+    return 'recorded';
+  }
+}
+
+export function createRealEstateFakes() {
+  const store = new InMemoryRealEstateStore();
+  return {
+    store,
+    categories: new InMemoryCategoriesRepository(store),
+    locations: new InMemoryLocationsRepository(store),
+    listings: new InMemoryListingsRepository(store),
+    publicListings: new InMemoryPublicListingsQuery(store),
+    moderation: new InMemoryModerationRepository(store),
+  };
+}
+
+export type RealEstateFakes = ReturnType<typeof createRealEstateFakes>;
