@@ -61,6 +61,8 @@ export class InMemoryRealEstateStore {
       id: randomUUID(),
       name: input.slug,
       allowedTransactionTypes: ['SALE', 'RENT'],
+      group: 'SALE',
+      description: null,
       sortOrder: this.categories.size,
       isActive: true,
       ...input,

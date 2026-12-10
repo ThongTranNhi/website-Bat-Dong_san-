@@ -327,11 +327,23 @@ model Location {
 }
 
 /// Loại bất động sản (nhà riêng, căn hộ, đất nền, biệt thự...) và các loại giao dịch được phép.
+/// Nhóm danh mục trên website: "ban" (Nhà đất bán), "thue" (Nhà đất cho thuê), "du-an" (Dự án).
+enum CategoryGroup {
+  SALE
+  RENT
+  PROJECT
+
+  @@map("category_group")
+}
+
 model Category {
   id                      String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   slug                    String            @unique(map: "categories_slug_key") @db.VarChar(80)
   name                    String            @db.VarChar(100)
   allowedTransactionTypes TransactionType[] @map("allowed_transaction_types")
+  group                   CategoryGroup     @default(SALE)
+  /// Mô tả ngắn hiển thị ở trang danh mục.
+  description             String?           @db.VarChar(500)
   sortOrder               Int               @default(0) @map("sort_order")
   isActive                Boolean           @default(true) @map("is_active")
   createdAt               DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)

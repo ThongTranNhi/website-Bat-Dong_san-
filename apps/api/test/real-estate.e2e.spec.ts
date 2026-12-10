@@ -187,12 +187,18 @@ describe('Real Estate Core (e2e)', () => {
             slug: 'nha-rieng',
             name: 'Nhà riêng',
             allowedTransactionTypes: ['SALE', 'RENT'],
+            group: 'ban',
+            groupLabel: 'Nhà đất bán',
+            description: null,
           },
           {
             id: catalog.landId,
             slug: 'dat-nen',
             name: 'Đất nền',
             allowedTransactionTypes: ['SALE'],
+            group: 'ban',
+            groupLabel: 'Nhà đất bán',
+            description: null,
           },
         ],
       });
