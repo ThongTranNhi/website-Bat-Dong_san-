@@ -1,6 +1,50 @@
 const $$=(selector,scope=document)=>[...scope.querySelectorAll(selector)];
 const $=(selector,scope=document)=>scope.querySelector(selector);
 
+// ==========================================================================
+// LEAD API — gửi form tư vấn về backend (POST /api/v1/leads)
+// ==========================================================================
+// Ghi đè bằng window.ASTERIA_API_BASE nếu API nằm ở domain khác.
+const LEAD_API_BASE = window.ASTERIA_API_BASE
+  || (['127.0.0.1', 'localhost'].includes(location.hostname) ? 'http://127.0.0.1:4000/api/v1' : '/api/v1');
+const LEAD_CONSENT_VERSION = '2026-12';
+
+/**
+ * Gửi một yêu cầu tư vấn. Trả { ok: true } hoặc { ok: false, message } để hiển thị cho khách.
+ * Không ghi thông tin khách ra console.
+ */
+async function submitLead(form, payload) {
+  const button = form.querySelector('[type="submit"]');
+  if (button) button.disabled = true;
+  try {
+    const response = await fetch(`${LEAD_API_BASE}/leads`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        ...payload,
+        consent: form.querySelector('input[name="consent"]')?.checked === true,
+        consentVersion: LEAD_CONSENT_VERSION,
+        pagePath: location.pathname,
+        website: form.querySelector('input[name="website"]')?.value || undefined,
+      }),
+    });
+    if (response.status === 202) return { ok: true };
+    if (response.status === 429) return { ok: false, message: 'Quý khách đã gửi nhiều yêu cầu. Vui lòng thử lại sau ít phút hoặc gọi hotline 028 7302 3456.' };
+    if (response.status === 400) return { ok: false, message: 'Vui lòng kiểm tra lại họ tên, số điện thoại Việt Nam và ô đồng ý chính sách.' };
+    return { ok: false, message: 'Hệ thống đang bận. Vui lòng thử lại hoặc gọi hotline 028 7302 3456.' };
+  } catch {
+    return { ok: false, message: 'Không kết nối được máy chủ. Vui lòng thử lại hoặc gọi hotline 028 7302 3456.' };
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function showLeadStatus(el, text, isError) {
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('is-error', Boolean(isError));
+}
+
 const menuButton=$('.menu-button');
 const mobileNav=$('.mobile-nav');
 menuButton?.addEventListener('click',()=>{
@@ -350,18 +394,25 @@ $$('.prop-filter-tabs .tab-pill').forEach(pill => {
 });
 
 // Consignment / Horizontal Lead registration form handling
-$('#lead-horizontal-form')?.addEventListener('submit', event => {
+$('#lead-horizontal-form')?.addEventListener('submit', async event => {
   event.preventDefault();
-  const name = $('#lh-name')?.value || 'Quý khách';
-  const phone = $('#lh-phone')?.value || '';
+  const form = event.currentTarget;
+  const name = $('#lh-name')?.value.trim() || '';
   const statusEl = $('.lead-banner-status');
-  if (statusEl) {
-    statusEl.textContent = `✓ Cảm ơn ${name}! Asteria đã tiếp nhận thông tin (${phone}). Chuyên viên F1 sẽ liên hệ gửi trọn bộ tài liệu dự án trong 15 phút.`;
+  showLeadStatus(statusEl, 'Đang gửi thông tin...', false);
+  const result = await submitLead(form, {
+    source: 'CONSULTATION',
+    fullName: name,
+    phone: $('#lh-phone')?.value || '',
+    interest: 'Nhận tài liệu dự án',
+  });
+  if (!result.ok) {
+    showLeadStatus(statusEl, result.message, true);
+    return;
   }
-  event.currentTarget.reset();
-  setTimeout(() => {
-    if (statusEl) statusEl.textContent = '';
-  }, 10000);
+  showLeadStatus(statusEl, `✓ Cảm ơn ${name || 'Quý khách'}! Asteria đã tiếp nhận thông tin. Chuyên viên F1 sẽ liên hệ gửi trọn bộ tài liệu dự án trong 15 phút.`, false);
+  form.reset();
+  setTimeout(() => showLeadStatus(statusEl, '', false), 10000);
 });
 
 $('#consignment-form')?.addEventListener('submit', event => {
@@ -374,9 +425,11 @@ $('#consignment-form')?.addEventListener('submit', event => {
 // CSBH Modal popup
 const csbhModal = $('#csbh-modal');
 const modalClose = $('.modal-close', csbhModal);
+let csbhProject = '';
 $$('.btn-project-csbh').forEach(btn => {
   btn.addEventListener('click', () => {
     const project = btn.dataset.project || 'Dự án';
+    csbhProject = btn.dataset.project || '';
     $('#modal-project-title').textContent = `Tải bảng giá & CSBH ${project}`;
     $('.modal-status').textContent = '';
     csbhModal?.classList.add('open');
@@ -396,9 +449,22 @@ csbhModal?.addEventListener('click', event => {
   }
 });
 
-$('#csbh-form')?.addEventListener('submit', event => {
+$('#csbh-form')?.addEventListener('submit', async event => {
   event.preventDefault();
-  $('.modal-status').textContent = 'Đã gửi bộ tài liệu bảng giá & chính sách bán hàng qua Zalo/Email thành công!';
+  const statusEl = $('.modal-status');
+  showLeadStatus(statusEl, 'Đang gửi yêu cầu...', false);
+  const result = await submitLead(event.target, {
+    source: 'PRICE_LIST',
+    fullName: $('#modal-name')?.value.trim() || '',
+    phone: $('#modal-phone')?.value || '',
+    email: $('#modal-email')?.value || undefined,
+    interest: csbhProject ? `Bảng giá & CSBH ${csbhProject}` : 'Bảng giá & CSBH',
+  });
+  if (!result.ok) {
+    showLeadStatus(statusEl, result.message, true);
+    return;
+  }
+  showLeadStatus(statusEl, '✓ Đã tiếp nhận yêu cầu. Chuyên viên sẽ gửi bảng giá & chính sách bán hàng qua Zalo/Email cho Quý khách.', false);
   setTimeout(() => {
     csbhModal?.classList.remove('open');
     csbhModal?.setAttribute('aria-hidden', 'true');
@@ -3520,22 +3586,34 @@ viewTabButtons.forEach(btn => {
   });
 
   // Submit Tour Form
-  document.getElementById('pdt-tour-form')?.addEventListener('submit', (e) => {
+  document.getElementById('pdt-tour-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('pdt-tour-name')?.value;
-    const phone = document.getElementById('pdt-tour-phone')?.value;
+    const form = e.currentTarget;
+    const name = document.getElementById('pdt-tour-name')?.value.trim() || '';
+    const phone = document.getElementById('pdt-tour-phone')?.value || '';
     const activeDate = document.querySelector('#pdt-date-pills .date-chip.active')?.textContent.trim() || 'Hôm nay';
     const activeTime = document.querySelector('#pdt-time-pills .time-chip.active')?.textContent.trim() || '09:00';
     const activeType = document.querySelector('.tour-tab-btn.active')?.textContent.trim() || 'Xem thực tế';
 
     const statusEl = document.getElementById('pdt-tour-status');
-    if (statusEl) {
-      statusEl.textContent = '✓ Đã xác nhận hẹn ' + activeType + ' lúc ' + activeTime + ' (' + activeDate + ') cho ' + name + '! Chuyên viên sẽ gọi Zalo ngay.';
-      setTimeout(() => {
-        statusEl.textContent = '';
-        e.target.reset();
-      }, 4000);
+    showLeadStatus(statusEl, 'Đang gửi yêu cầu đặt lịch...', false);
+    const result = await submitLead(form, {
+      source: 'VIEWING_REQUEST',
+      fullName: name,
+      phone,
+      interest: (document.getElementById('pdt-title')?.textContent || '').trim().slice(0, 255) || undefined,
+      preferredSchedule: `${activeDate} ${activeTime} — ${activeType}`.slice(0, 120),
+    });
+    if (!result.ok) {
+      showLeadStatus(statusEl, result.message, true);
+      return;
     }
+    // Đây là yêu cầu đặt lịch; chuyên viên sẽ gọi xác nhận lịch thật.
+    showLeadStatus(statusEl, '✓ Đã nhận yêu cầu ' + activeType + ' lúc ' + activeTime + ' (' + activeDate + ') của ' + (name || 'Quý khách') + '. Chuyên viên sẽ gọi Zalo để xác nhận lịch.', false);
+    setTimeout(() => {
+      showLeadStatus(statusEl, '', false);
+      form.reset();
+    }, 6000);
   });
 
   // MORTGAGE ESTIMATOR LOGIC

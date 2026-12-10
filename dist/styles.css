@@ -9326,3 +9326,10 @@ body {
   opacity: 1 !important;
   display: block !important;
 }
+
+/* Lead forms: consent checkbox + honeypot (kết nối API /leads) */
+.lead-consent { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 4px; font-size: 12px; line-height: 1.45; color: inherit; opacity: .85; cursor: pointer; text-align: left; }
+.lead-consent input { flex: 0 0 auto; margin-top: 2px; width: 14px; height: 14px; accent-color: currentColor; }
+.lead-consent--light { color: #fff; }
+.lead-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.is-error { color: #c0392b !important; }
