@@ -400,6 +400,7 @@ model Listing {
   member                  User              @relation(fields: [memberId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "listings_member_id_fkey")
   currentApprovedRevision ListingRevision?  @relation("ListingApprovedRevision", fields: [currentApprovedRevisionId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "listings_current_approved_revision_id_fkey")
   revisions               ListingRevision[] @relation("ListingRevisions")
+  leads                   Lead[]
 
   @@index([memberId, status], map: "listings_member_id_status_idx")
   @@index([status, publishedAt], map: "listings_status_published_at_idx")
@@ -476,4 +477,78 @@ model ModerationDecision {
 
   @@index([moderatorId, decidedAt], map: "moderation_decisions_moderator_id_decided_at_idx")
   @@map("moderation_decisions")
+}
+
+// ---------------------------------------------------------------------------
+// CRM: Contact và Lead từ form công khai
+// ---------------------------------------------------------------------------
+
+/// Form công khai đã tạo Lead.
+enum LeadSource {
+  /// Đăng ký nhận thông tin / gọi lại tư vấn.
+  CONSULTATION
+  /// Đặt lịch xem nhà từ trang chi tiết.
+  VIEWING_REQUEST
+  /// Nhận bảng giá và chính sách bán hàng.
+  PRICE_LIST
+
+  @@map("lead_source")
+}
+
+/// Pipeline CRM theo PRD. Form công khai chỉ tạo Lead ở trạng thái NEW.
+enum LeadStatus {
+  NEW
+  ASSIGNED
+  CONTACTED
+  QUALIFIED
+  VIEWING_SCHEDULED
+  NEGOTIATING
+  WON
+  LOST
+
+  @@map("lead_status")
+}
+
+/// Người mua/khách liên hệ. Chống trùng theo số điện thoại đã chuẩn hóa (dạng 0xxxxxxxxx).
+model Contact {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fullName  String   @map("full_name") @db.VarChar(100)
+  phone     String   @unique(map: "contacts_phone_key") @db.VarChar(15)
+  email     String?  @db.VarChar(254)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  leads Lead[]
+
+  @@map("contacts")
+}
+
+/// Yêu cầu của khách gửi từ website. Dữ liệu PII: chỉ nhân viên có quyền crm.leads.read được xem.
+model Lead {
+  id                String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  contactId         String     @map("contact_id") @db.Uuid
+  source            LeadSource
+  status            LeadStatus @default(NEW)
+  /// Tin đăng quan tâm (BR-007), chỉ gắn khi khớp một tin đang công khai.
+  listingId         String?    @map("listing_id") @db.Uuid
+  /// Bất động sản/dự án khách nhắc tới bằng chữ (tên dự án, mã căn) khi chưa có tin trong hệ thống.
+  interest          String?    @db.VarChar(255)
+  /// Thời gian khách muốn xem nhà hoặc được gọi lại, ví dụ "Thứ Bảy 09:00 — Xem thực tế".
+  preferredSchedule String?    @map("preferred_schedule") @db.VarChar(120)
+  message           String?    @db.VarChar(2000)
+  /// Trang khách gửi form (đường dẫn, không gồm query string).
+  pagePath          String?    @map("page_path") @db.VarChar(300)
+  /// Phiên bản chính sách bảo mật khách đã đồng ý.
+  consentVersion    String     @map("consent_version") @db.VarChar(20)
+  consentedAt       DateTime   @map("consented_at") @db.Timestamptz(3)
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact Contact  @relation(fields: [contactId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "leads_contact_id_fkey")
+  listing Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull, onUpdate: Cascade, map: "leads_listing_id_fkey")
+
+  @@index([status, createdAt], map: "leads_status_created_at_idx")
+  @@index([contactId, createdAt], map: "leads_contact_id_created_at_idx")
+  @@index([listingId], map: "leads_listing_id_idx")
+  @@map("leads")
 }

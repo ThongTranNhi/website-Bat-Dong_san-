@@ -40,6 +40,7 @@ describe('parseEnv', () => {
         rateLimits: {
           credentials: { ttlMs: 60_000, limit: 10 },
           refresh: { ttlMs: 60_000, limit: 30 },
+          publicForm: { ttlMs: 600_000, limit: 5 },
         },
       },
     });

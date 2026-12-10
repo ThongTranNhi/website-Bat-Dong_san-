@@ -24,7 +24,7 @@ export function createTestConfig(overrides: Partial<AppConfig> = {}): AppConfig 
       emailVerificationTtlMinutes: 30,
       passwordResetTtlMinutes: 30,
       cookieName: 'real_estate_refresh',
-      rateLimits: { credentials: UNLIMITED, refresh: UNLIMITED },
+      rateLimits: { credentials: UNLIMITED, refresh: UNLIMITED, publicForm: UNLIMITED },
     },
     ...overrides,
   };

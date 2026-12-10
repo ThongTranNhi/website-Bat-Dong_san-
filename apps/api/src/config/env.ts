@@ -15,6 +15,8 @@ const DEFAULT_AUTH_RATE_LIMITS = {
   /** register, login, verify-email, resend-verification, forgot-password, reset-password */
   credentials: { ttlMs: 60_000, limit: 10 },
   refresh: { ttlMs: 60_000, limit: 30 },
+  /** Form công khai không cần đăng nhập (yêu cầu tư vấn, đặt lịch xem, nhận bảng giá). */
+  publicForm: { ttlMs: 600_000, limit: 5 },
 };
 
 export interface RateLimit {
@@ -41,7 +43,7 @@ export interface AppConfig {
     emailVerificationTtlMinutes: number;
     passwordResetTtlMinutes: number;
     cookieName: string;
-    rateLimits: { credentials: RateLimit; refresh: RateLimit };
+    rateLimits: { credentials: RateLimit; refresh: RateLimit; publicForm: RateLimit };
   };
 }
 
